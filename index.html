@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping — кабинет и оформление заказа</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <p class="house">Торговый дом · осн. MMXXVI</p>
+    <div class="monogram">OS</div>
+    <h1>Online Shopping</h1>
+    <p class="subtitle">Каталог · Корзина · Личный кабинет</p>
+    <p class="header-status" id="auth-status">Гость</p>
+    <div class="ornament">❦</div>
+  </header>
+
+  <nav class="nav" aria-label="Разделы магазина">
+    <button class="nav-button active" type="button" data-view="catalog">Каталог</button>
+    <button class="nav-button" type="button" data-view="cart">Корзина <span class="nav-badge" id="cart-badge">0</span></button>
+    <button class="nav-button" type="button" data-view="account">Личный кабинет</button>
+    <button class="nav-button" type="button" data-view="history">История заказов</button>
+  </nav>
+
+  <main class="container">
+    <p class="message storage-message" id="storage-message" hidden></p>
+
+    <section class="view" id="view-catalog">
+      <section class="controls" aria-label="Категории и сортировка">
+        <div class="control-block">
+          <span class="control-label">Категория</span>
+          <div class="button-group">
+            <button id="btn-all" type="button">Все товары</button>
+            <button id="btn-electronics" type="button">Электроника</button>
+            <button id="btn-clothes" type="button">Одежда</button>
+            <button id="btn-home" type="button">Дом</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <span class="control-label">Сортировка по цене</span>
+          <div class="button-group">
+            <button id="btn-asc" type="button">По возрастанию</button>
+            <button id="btn-desc" type="button">По убыванию</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="filters" aria-label="Поиск и фильтр по цене">
+        <div class="filter-row">
+          <label class="filter-field filter-search">
+            <span class="control-label">Поиск по названию</span>
+            <input id="search" class="field" type="search" placeholder="Например, лампа" autocomplete="off">
+          </label>
+          <label class="filter-field">
+            <span class="control-label">Цена от, ₽</span>
+            <input id="price-min" class="field" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
+          </label>
+          <label class="filter-field">
+            <span class="control-label">Цена до, ₽</span>
+            <input id="price-max" class="field" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
+          </label>
+          <div class="filter-actions">
+            <button id="apply" type="button" class="primary">Применить</button>
+            <button id="reset" type="button">Сбросить фильтры</button>
+          </div>
+        </div>
+        <p class="message filter-message" id="filter-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="counter" id="count">Найдено: 0</div>
+
+      <section class="catalog" id="catalog" aria-label="Каталог товаров"></section>
+
+      <div class="lower">
+        <section class="panel details-panel" aria-labelledby="details-title">
+          <h2 class="panel-title" id="details-title">Информация о товаре</h2>
+          <div class="details-controls">
+            <label class="id-field">
+              <span class="visually-hidden">ID товара</span>
+              <input id="details-id" class="field field-id" type="number" min="1" step="1" placeholder="ID">
+            </label>
+            <button id="show-id" type="button">Подробнее</button>
+          </div>
+          <div class="details details-empty" id="details">Товар не выбран</div>
+          <button id="add-to-cart" class="primary wide" type="button">Добавить в корзину</button>
+          <p class="message" id="details-message" role="status" aria-live="polite"></p>
+          <p class="panel-note">Можно нажать «Подробнее» в строке каталога или ввести ID вручную.</p>
+        </section>
+
+        <section class="panel mini-cart-panel" aria-labelledby="mini-cart-title">
+          <h2 class="panel-title" id="mini-cart-title">Корзина</h2>
+          <div class="mini-cart-lines">
+            <p class="mini-cart-line"><span>Позиций</span><strong id="mini-positions">0</strong></p>
+            <p class="mini-cart-line"><span>Единиц</span><strong id="mini-units">0</strong></p>
+          </div>
+          <p class="mini-cart-total" id="mini-total">0 ₽</p>
+          <button id="mini-cart-button" class="primary wide" type="button">Открыть корзину</button>
+          <p class="panel-note">Корзина и профиль сохраняются между перезагрузками.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-cart" hidden>
+      <section class="panel cart-panel" aria-labelledby="cart-title">
+        <h2 class="panel-title" id="cart-title">Корзина</h2>
+        <div class="cart" id="cart">
+          <p class="cart-empty">Корзина пуста</p>
+        </div>
+
+        <div class="cart-tools">
+          <span class="control-label">Операции по ID</span>
+          <div class="cart-tools-row">
+            <label class="id-field">
+              <span class="visually-hidden">ID позиции в корзине</span>
+              <input id="cart-id" class="field field-id" type="number" min="1" step="1" placeholder="ID">
+            </label>
+            <button id="cart-dec" type="button" title="Уменьшить количество">−</button>
+            <button id="cart-inc" type="button" title="Увеличить количество">+</button>
+            <button id="cart-remove" type="button">Удалить</button>
+          </div>
+        </div>
+
+        <p class="message" id="cart-message" role="status" aria-live="polite"></p>
+
+        <div class="totals">
+          <div class="totals-line">
+            <span id="cart-positions">Позиций: 0</span>
+            <span id="cart-units">Единиц: 0</span>
+          </div>
+          <div class="total-sum" id="cart-total">Итого: 0 ₽</div>
+        </div>
+
+        <div class="cart-buttons">
+          <button id="clear-cart" type="button">Очистить корзину</button>
+          <button id="checkout-button" class="primary" type="button">Оформить заказ</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-account" hidden>
+      <div class="account-grid" id="account-forms">
+        <section class="panel">
+          <h2 class="panel-title">Регистрация</h2>
+          <p class="note" id="profile-exists" hidden>Профиль уже создан. Войдите с сохранённым email — повторная регистрация его не перезапишет.</p>
+
+          <form id="register-form" class="stack" novalidate>
+            <label class="filter-field">
+              <span class="control-label">Имя</span>
+              <input id="register-name" class="field" type="text" autocomplete="name" placeholder="Алексей">
+            </label>
+            <label class="filter-field">
+              <span class="control-label">Email</span>
+              <input id="register-email" class="field" type="email" autocomplete="email" placeholder="alexey.student.demo@gmail.com">
+            </label>
+            <p class="message" id="register-message" role="status" aria-live="polite"></p>
+            <button type="submit" class="primary wide">Зарегистрироваться</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Вход</h2>
+          <form id="login-form" class="stack" novalidate>
+            <label class="filter-field">
+              <span class="control-label">Email</span>
+              <input id="login-email" class="field" type="email" autocomplete="email" placeholder="alexey.student.demo@gmail.com">
+            </label>
+            <p class="message" id="login-message" role="status" aria-live="polite"></p>
+            <button type="submit" class="wide">Войти</button>
+          </form>
+          <p class="panel-note">Пароля нет: вход только по учебному email. Это имитация, а не настоящая авторизация.</p>
+        </section>
+      </div>
+
+      <section class="panel account-card" id="account-card" hidden>
+        <div class="client-seal">OS</div>
+        <p class="client-kicker">Личный кабинет</p>
+        <h2 class="client-name" id="account-name"></h2>
+        <p class="client-email" id="account-email"></p>
+        <p class="client-orders" id="account-orders"></p>
+        <div class="client-actions">
+          <button id="account-history" class="primary" type="button">История заказов</button>
+          <button id="logout-button" type="button">Выйти</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" id="view-history" hidden>
+      <section class="panel">
+        <h2 class="panel-title">История заказов</h2>
+        <p class="message" id="history-flash" hidden></p>
+        <p class="cart-empty" id="history-login" hidden>Войдите в кабинет, чтобы увидеть историю заказов.</p>
+        <div id="history"></div>
+      </section>
+    </section>
+
+    <section class="view" id="view-checkout" hidden>
+      <section class="panel checkout-panel">
+        <h2 class="panel-title">Оформление заказа</h2>
+
+        <div class="checkout-grid">
+          <div class="checkout-summary">
+            <h3>Состав заказа</h3>
+            <div id="checkout-items"></div>
+            <p class="checkout-total">Итого: <strong id="checkout-total-value">0 ₽</strong></p>
+            <p class="panel-note">Итог пересчитывается по ценам каталога при подтверждении. Оплата не выполняется.</p>
+          </div>
+
+          <form id="checkout-form" class="stack" novalidate>
+            <label class="filter-field">
+              <span class="control-label">Имя получателя</span>
+              <input id="checkout-name" class="field" type="text" autocomplete="name" placeholder="Алексей">
+            </label>
+            <label class="filter-field">
+              <span class="control-label">Адрес доставки</span>
+              <input id="checkout-address" class="field" type="text" autocomplete="street-address" placeholder="Учебная, 10">
+            </label>
+
+            <fieldset class="payment">
+              <legend class="control-label">Способ оплаты</legend>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Debit">
+                <span><strong>Debit</strong> — за собственные средства</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="Credit">
+                <span><strong>Credit</strong> — за кредитные средства</span>
+              </label>
+            </fieldset>
+
+            <p class="message" id="checkout-message" role="status" aria-live="polite"></p>
+
+            <div class="checkout-actions">
+              <button class="primary" type="submit">Подтвердить заказ</button>
+              <button id="back-to-cart" type="button">Назад в корзину</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Торговый дом «Online Shopping» · осн. MMXXVI</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
