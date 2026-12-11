@@ -1,0 +1,1132 @@
+/* =====================================================
+   ONLINE SHOPPING — стиль «Old Money»
+   Слоновая кость · racing green · состаренное золото · бордо
+   ===================================================== */
+
+:root {
+  --ivory:      #f2ecdf;
+  --paper:      #fbf8f0;
+  --ink:        #2a241b;
+  --ink-soft:   #7a7060;
+  --green:      #1e3a2f;
+  --green-dark: #152b22;
+  --gold:       #b08d57;
+  --gold-soft:  #cdb285;
+  --burgundy:   #6e2b2b;
+  --rule:       rgba(176, 141, 87, .45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(900px 420px at 50% -120px, rgba(255, 255, 255, .65), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(42, 36, 27, .02) 0 1px, transparent 1px 4px);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+::selection { background: var(--green); color: var(--paper); }
+
+/* ---------- Шапка ---------- */
+.header {
+  position: relative;
+  background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%);
+  color: var(--paper);
+  padding: 44px 20px 34px;
+  text-align: center;
+  border-bottom: 3px double var(--gold);
+  box-shadow: inset 0 -18px 40px rgba(0, 0, 0, .22);
+}
+
+.monogram {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold-soft);
+  outline: 1px solid rgba(205, 178, 133, .45);
+  outline-offset: 4px;
+  border-radius: 50%;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  letter-spacing: .08em;
+  color: var(--gold-soft);
+}
+
+.header h1 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: 34px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: .06em;
+  color: rgba(251, 248, 240, .82);
+}
+
+.ornament {
+  margin-top: 14px;
+  color: var(--gold-soft);
+  font-size: 17px;
+}
+
+/* ---------- Каркас ---------- */
+.container {
+  max-width: 1060px;
+  margin: 36px auto 30px;
+  padding: 0 18px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.control-block { display: flex; flex-direction: column; gap: 10px; }
+
+.control-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  color: var(--ink-soft);
+}
+
+.button-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Кнопки ---------- */
+button {
+  padding: 9px 16px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--green);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color .25s, color .25s, box-shadow .25s;
+}
+
+button:hover { background: rgba(176, 141, 87, .14); }
+
+button.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+}
+
+/* ---------- Счётчик ---------- */
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .24em;
+  color: var(--ink-soft);
+}
+
+.counter::before,
+.counter::after { content: ""; height: 1px; width: 58px; }
+.counter::before { background: linear-gradient(to right, transparent, var(--gold)); }
+.counter::after  { background: linear-gradient(to left,  transparent, var(--gold)); }
+
+/* ---------- Каталог: «страница гроссбуха» ---------- */
+.catalog {
+  position: relative;
+  background: var(--paper);
+  border: 3px double var(--gold);
+  border-radius: 2px;
+  padding: 30px 34px;
+  min-height: 120px;
+  box-shadow: 0 14px 34px rgba(42, 36, 27, .12), 0 2px 6px rgba(42, 36, 27, .08);
+}
+
+.catalog::before,
+.catalog::after {
+  position: absolute;
+  color: var(--gold-soft);
+  font-size: 15px;
+  line-height: 1;
+}
+.catalog::before { content: "❦"; top: 10px;    left: 12px;  }
+.catalog::after  { content: "❦"; bottom: 10px; right: 12px; }
+
+.catalog-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid rgba(176, 141, 87, .38);
+}
+.catalog-row:last-child { border-bottom: none; }
+
+.row-name {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--ink);
+}
+
+.row-leader {
+  flex: 1;
+  border-bottom: 1px dotted rgba(122, 112, 96, .6);
+  transform: translateY(-4px);
+}
+
+.row-category {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.row-price {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--burgundy);
+  white-space: nowrap;
+}
+
+.catalog-empty {
+  margin: 0;
+  padding: 36px 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Подвал ---------- */
+.footer {
+  padding: 26px 16px 36px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------- Мобильная версия ---------- */
+@media (max-width: 600px) {
+  .header h1 { font-size: 26px; letter-spacing: .1em; }
+  .controls { flex-direction: column; gap: 16px; }
+  .catalog { padding: 24px 18px; }
+  .catalog-row { flex-wrap: wrap; gap: 4px 12px; }
+  .row-leader { display: none; }
+  .row-price { margin-left: auto; }
+}
+/* =====================================================
+   ТЗ №2 — фильтры, карточка товара, корзина
+   ===================================================== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Поля ввода ---------- */
+.field {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 17px;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .55);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.field::placeholder { color: rgba(122, 112, 96, .75); font-style: italic; }
+
+.field:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px rgba(30, 58, 47, .12);
+}
+
+/* ---------- Фильтры ---------- */
+.filters {
+  background: transparent;
+  border: 0;
+  border-top: 3px double var(--gold);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 2px 8px;
+  margin-bottom: 18px;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.filter-search { flex: 1 1 280px; }
+.filter-field:not(.filter-search) { flex: 0 0 120px; }
+
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.filter-actions button { white-space: nowrap; }
+
+button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(205, 178, 133, .5);
+}
+
+button.primary:hover { background: var(--green-dark); }
+
+.message {
+  min-height: 22px;
+  margin: 9px 0 0;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--burgundy);
+}
+
+/* ---------- Каталог во всю ширину, панели под ним ---------- */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.panel {
+  background: var(--paper);
+  border: 3px double var(--gold);
+  border-radius: 2px;
+  padding: 22px 24px 20px;
+  box-shadow: 0 10px 26px rgba(42, 36, 27, .08);
+}
+
+.panel-title {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--green);
+  border-bottom: 1px solid rgba(176, 141, 87, .5);
+}
+
+/* ---------- Строки каталога ---------- */
+.row-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.row-id {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.row-more {
+  padding: 4px 9px;
+  font-size: 10px;
+  letter-spacing: .16em;
+  white-space: nowrap;
+}
+
+/* ---------- Карточка товара ---------- */
+.details-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.field-id { width: 84px; flex: 0 0 84px; text-align: center; }
+
+.details {
+  min-height: 92px;
+  padding: 12px 2px;
+  border-top: 1px dotted rgba(176, 141, 87, .55);
+  border-bottom: 1px dotted rgba(176, 141, 87, .55);
+}
+
+.details-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+.detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5px 0;
+}
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.detail-value {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--ink);
+}
+
+.detail-row:last-child .detail-value {
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+button.wide {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.panel-note {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* ---------- Корзина ---------- */
+.cart { min-height: 54px; }
+
+.cart-empty {
+  margin: 0;
+  padding: 16px 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--ink-soft);
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  padding: 11px 0;
+  border-bottom: 1px dotted rgba(176, 141, 87, .5);
+}
+
+.cart-row:last-child { border-bottom: none; }
+
+.cart-head {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  min-width: 0;
+}
+
+.cart-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cart-id {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.cart-info {
+  grid-column: 1;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.cart-sum {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--burgundy);
+  white-space: nowrap;
+}
+
+.cart-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.cart-actions button {
+  padding: 3px 9px;
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+.cart-tools {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(176, 141, 87, .4);
+}
+
+.cart-tools-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.cart-tools-row button {
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.totals {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 3px double rgba(176, 141, 87, .55);
+}
+
+.totals-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.total-sum {
+  margin-top: 7px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--burgundy);
+}
+
+/* ---------- Адаптивность ТЗ №2 ---------- */
+@media (max-width: 940px) {
+  .lower { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .filter-field:not(.filter-search) { flex: 1 1 120px; }
+  .filter-actions { margin-left: 0; width: 100%; }
+  .filter-actions button { flex: 1 1 auto; }
+}
+
+@media (max-width: 600px) {
+  .panel { padding: 20px 16px 18px; }
+  .catalog-row { flex-wrap: wrap; }
+  .row-main { width: 100%; }
+  .row-more { margin-left: auto; }
+  .details-controls { flex-wrap: wrap; }
+}
+
+/* =====================================================
+   ТЗ №3 — кабинет, оформление заказа и история
+   ===================================================== */
+
+[hidden] { display: none !important; }
+
+/* ---------- Шапка: дом и статус ---------- */
+.house {
+  margin: 0 0 14px;
+  color: var(--gold-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.header-status {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  margin: 0;
+  color: var(--gold-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.header-status::before {
+  content: "◆";
+  margin-right: 7px;
+  color: var(--gold);
+  font-size: 8px;
+  vertical-align: 1px;
+}
+
+/* ---------- Навигация ---------- */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  padding: 15px 18px 13px;
+  background: rgba(251, 248, 240, .45);
+  border-bottom: 3px double var(--gold);
+}
+
+.nav-button {
+  padding: 5px 1px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  transition: color .2s, border-color .2s;
+}
+
+.nav-button:hover {
+  background: transparent;
+  color: var(--green);
+  border-bottom-color: var(--gold);
+}
+
+.nav-button.active,
+.nav-button.active:hover {
+  background: transparent;
+  color: var(--green);
+  border-bottom-color: var(--gold);
+  box-shadow: none;
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--burgundy);
+  font-size: 10px;
+  letter-spacing: 0;
+  vertical-align: 2px;
+}
+
+.nav-button.active .nav-badge {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* ---------- Разделы ---------- */
+.view {
+  animation: view-in .22s ease-out;
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.storage-message {
+  margin: 0 0 18px;
+}
+
+/* ---------- Мини-корзина в каталоге ---------- */
+.mini-cart-lines {
+  margin-top: 4px;
+  border-top: 1px dotted rgba(176, 141, 87, .55);
+}
+
+.mini-cart-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px dotted rgba(176, 141, 87, .45);
+}
+
+.mini-cart-line span {
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.mini-cart-line strong {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-cart-total {
+  margin: 16px 0 2px;
+  text-align: right;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--burgundy);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Корзина: кнопки ---------- */
+.cart-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.cart-buttons #clear-cart {
+  flex: 1 1 auto;
+}
+
+.cart-buttons #checkout-button {
+  flex: 1 1 auto;
+}
+
+/* ---------- Кабинет ---------- */
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.account-grid .filter-field {
+  width: 100%;
+}
+
+.note {
+  max-width: 60ch;
+  margin: 0 0 13px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.account-card {
+  position: relative;
+  margin-top: 24px;
+  padding: 34px 28px 30px;
+  text-align: center;
+  border-width: 3px;
+  background:
+    radial-gradient(700px 260px at 50% -80px, rgba(255, 255, 255, .8), transparent 70%),
+    var(--paper);
+}
+
+.client-seal {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(176, 141, 87, .35);
+  outline-offset: 3px;
+  border-radius: 50%;
+  color: var(--green);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 16px;
+  letter-spacing: .08em;
+}
+
+.client-kicker {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+.client-name {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--green);
+}
+
+.client-email {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-style: italic;
+}
+
+.client-orders {
+  margin: 22px auto;
+  padding: 12px 18px;
+  max-width: 460px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: .04em;
+}
+
+.client-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+/* ---------- Оплата ---------- */
+.payment {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--gold);
+}
+
+.payment legend {
+  padding: 0 7px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+}
+
+.payment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.payment-option + .payment-option {
+  border-top: 1px solid var(--rule);
+}
+
+.payment-option input {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  accent-color: var(--green);
+}
+
+.payment-option strong {
+  color: var(--green);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+
+/* ---------- Оформление заказа ---------- */
+.checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .94fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.checkout-summary h3 {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.checkout-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dotted rgba(176, 141, 87, .55);
+  font-size: 16px;
+}
+
+.checkout-item:first-child {
+  border-top: 1px dotted rgba(176, 141, 87, .55);
+}
+
+.checkout-item-sum {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 3px double var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.checkout-total strong {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.checkout-actions button {
+  flex: 1 1 auto;
+}
+
+/* ---------- История заказов ---------- */
+#history-flash {
+  color: var(--green);
+  font-style: normal;
+}
+
+#history {
+  margin-top: 16px;
+}
+
+.order-card {
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 3px double var(--gold);
+}
+
+.order-card + .order-card {
+  margin-top: 18px;
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.order-number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.order-status {
+  padding: 5px 9px;
+  border: 1px solid var(--green);
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.order-meta {
+  margin: 9px 0 13px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.order-items {
+  border-top: 1px dotted rgba(176, 141, 87, .55);
+}
+
+.order-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px dotted rgba(176, 141, 87, .45);
+  font-size: 16px;
+}
+
+.order-item-sum {
+  color: var(--burgundy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.order-total {
+  margin: 12px 0 0;
+  text-align: right;
+  color: var(--burgundy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Адаптив ТЗ №3 ---------- */
+@media (max-width: 940px) {
+  .checkout-grid,
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .nav {
+    gap: 2px 18px;
+    padding: 13px 10px;
+  }
+
+  .nav-button {
+    font-size: 10px;
+    letter-spacing: .2em;
+  }
+
+  .header-status {
+    position: static;
+    margin-top: 12px;
+  }
+
+  .cart-buttons #clear-cart,
+  .cart-buttons #checkout-button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .house {
+    font-size: 9px;
+    letter-spacing: .22em;
+  }
+
+  .account-card {
+    padding: 26px 16px 24px;
+  }
+
+  .client-actions {
+    flex-direction: column;
+  }
+
+  .client-actions button {
+    width: 100%;
+  }
+
+  .order-card {
+    padding: 16px 14px;
+  }
+
+  .order-head {
+    flex-wrap: wrap;
+  }
+
+  .order-item {
+    gap: 8px;
+  }
+
+  .checkout-actions button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view {
+    animation: none;
+  }
+}
