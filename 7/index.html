@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Shopping v7.0 — Торговый Дом</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="header">
+<p class="house">Торговый дом · осн. MMXXVI</p>
+<div class="monogram">OS</div>
+<h1>Online Shopping</h1>
+<p class="subtitle">Модульная сборка Frontend v7.0</p>
+<p class="header-status" id="auth-status">Гость</p>
+<div class="ornament">❦</div>
+</header>
+
+<nav class="nav" aria-label="Разделы торгового дома">
+<button class="nav-button active" type="button" data-view="catalog">Каталог</button>
+<button class="nav-button" type="button" data-view="cart">Корзина <span class="nav-badge" id="cart-badge">0</span></button>
+<button class="nav-button" type="button" data-view="account">Кабинет</button>
+<button class="nav-button" type="button" data-view="bank">Банк</button>
+<button class="nav-button" type="button" data-view="history">Заказы</button>
+<button class="nav-button admin-nav-item" id="admin-main-nav" type="button" data-view="admin" hidden>Админка</button>
+</nav>
+
+<main class="container">
+<p class="message storage-message" id="global-storage-msg" hidden></p>
+
+<!-- 1. КАТАЛОГ -->
+<section class="view" id="view-catalog">
+<div class="controls">
+<div class="control-block">
+<span class="control-label">Категория</span>
+<div class="button-group" id="cat-button-group"></div>
+</div>
+<div class="control-block">
+<span class="control-label">Сортировка по цене</span>
+<div class="button-group">
+<button id="sort-asc" type="button">По возрастанию</button>
+<button id="sort-desc" type="button">По убыванию</button>
+</div>
+</div>
+</div>
+<div class="filters">
+<div class="filter-row">
+<label class="filter-field filter-search">
+<span class="control-label">Поиск по названию</span>
+<input id="catalog-search" class="field" type="search" placeholder="Например, лампа">
+</label>
+<label class="filter-field">
+<span class="control-label">Цена от, ₽</span>
+<input id="catalog-pmin" class="field" type="text" inputmode="numeric" placeholder="—">
+</label>
+<label class="filter-field">
+<span class="control-label">Цена до, ₽</span>
+<input id="catalog-pmax" class="field" type="text" inputmode="numeric" placeholder="—">
+</label>
+<div class="filter-actions">
+<button id="catalog-apply-btn" type="button" class="primary">Применить</button>
+<button id="catalog-reset-btn" type="button">Сбросить</button>
+</div>
+</div>
+<p class="message" id="catalog-filter-msg"></p>
+</div>
+<div class="counter" id="catalog-counter">Найдено: 0</div>
+<section class="catalog" id="catalog-grid"></section>
+<div class="lower">
+<section class="panel">
+<h2 class="panel-title">Карточка товара</h2>
+<div class="details-controls">
+<input id="manual-details-id" class="field field-id" type="number" placeholder="ID">
+<button id="manual-details-btn" type="button">Показать</button>
+</div>
+<div id="product-card-details" class="details details-empty">Товар не выбран</div>
+<button id="add-selected-to-cart" class="primary wide" type="button" style="margin-top:14px;">Добавить в корзину</button>
+<p class="message" id="product-card-msg"></p>
+</section>
+<section class="panel">
+<h2 class="panel-title">Корзина (сводка)</h2>
+<div class="mini-cart-lines">
+<p class="mini-cart-line"><span>Позиций</span><strong id="mini-pos-cnt">0</strong></p>
+<p class="mini-cart-line"><span>Единиц</span><strong id="mini-unit-cnt">0</strong></p>
+</div>
+<p class="mini-cart-total" id="mini-sum-val">0 ₽</p>
+<button id="go-to-cart-btn" class="primary wide" type="button">Открыть корзину</button>
+</section>
+</div>
+</section>
+
+<!-- 2. КОРЗИНА -->
+<section class="view" id="view-cart" hidden>
+<section class="panel">
+<h2 class="panel-title">Ваша корзина</h2>
+<div class="cart" id="cart-container"></div>
+<div class="cart-tools" style="margin-top:16px;padding-top:12px;border-top:1px dotted var(--rule);">
+<span class="control-label">Операции по ID</span>
+<div class="cart-tools-row" style="display:flex;gap:8px;margin-top:6px;">
+<input id="cart-item-id" class="field field-id" type="number" placeholder="ID">
+<button id="btn-cart-dec" type="button">−</button>
+<button id="btn-cart-inc" type="button">+</button>
+<button id="btn-cart-del" type="button">Удалить</button>
+</div>
+</div>
+<p class="message" id="cart-status-msg"></p>
+<div class="totals">
+<div class="totals-line">
+<span id="cart-pos-label">Позиций: 0</span>
+<span id="cart-unit-label">Единиц: 0</span>
+</div>
+<div class="total-sum" id="cart-total-sum">Итого: 0 ₽</div>
+</div>
+<div class="cart-buttons">
+<button id="cart-clear-btn" type="button">Очистить корзину</button>
+<button id="cart-checkout-btn" class="primary" type="button">Оформить заказ</button>
+</div>
+</section>
+</section>
+
+<!-- 3. КАБИНЕТ -->
+<section class="view" id="view-account" hidden>
+<div class="account-grid" id="account-auth-forms">
+<section class="panel">
+<h2 class="panel-title">Регистрация</h2>
+<form id="reg-form" class="stack" novalidate>
+<label class="filter-field">
+<span class="control-label">Имя</span>
+<input id="reg-name" class="field" type="text" placeholder="Алексей" autocomplete="name">
+</label>
+<label class="filter-field">
+<span class="control-label">Email</span>
+<input id="reg-email" class="field" type="email" placeholder="student@example.com" autocomplete="email">
+</label>
+<p class="message" id="reg-error-msg"></p>
+<button type="submit" class="primary wide">Зарегистрироваться</button>
+</form>
+</section>
+<section class="panel">
+<h2 class="panel-title">Учебный вход</h2>
+<form id="log-form" class="stack" novalidate>
+<label class="filter-field">
+<span class="control-label">Email</span>
+<input id="log-email" class="field" type="email" placeholder="student@example.com" autocomplete="email">
+</label>
+<p class="message" id="log-error-msg"></p>
+<button type="submit" class="wide">Войти</button>
+</form>
+</section>
+</div>
+<section class="panel account-card" id="account-dashboard" hidden>
+<div class="client-seal">OS</div>
+<p class="client-kicker">Профиль покупателя</p>
+<h2 class="client-name" id="acc-disp-name"></h2>
+<p class="client-email" id="acc-disp-email"></p>
+<p class="client-orders" id="acc-disp-orders"></p>
+<div class="client-actions">
+<button id="acc-btn-bank" class="primary" type="button">Банк и Счета</button>
+<button id="acc-btn-orders" type="button">Мои Заказы</button>
+<button id="acc-btn-admin-toggle" class="admin-nav-item" type="button">Режим администратора</button>
+<button id="acc-btn-logout" type="button">Выйти</button>
+</div>
+</section>
+</section>
+
+<!-- 4. БАНК -->
+<section class="view" id="view-bank" hidden>
+<div class="bank-grid">
+<section class="panel bank-account-card">
+<h2 class="panel-title">Дебетовый счёт (Debit)</h2>
+<p class="bank-balance-label">Собственные средства</p>
+<p class="bank-balance-val" id="bank-val-debit">10 000 ₽</p>
+<form id="bank-form-topup" class="bank-op-form">
+<input id="bank-input-topup" class="field" type="text" inputmode="numeric" placeholder="Сумма пополнения (руб)">
+<button type="submit" class="primary" style="margin-top:10px;">Пополнить Debit</button>
+</form>
+</section>
+<section class="panel bank-account-card">
+<h2 class="panel-title">Кредитный счёт (Credit)</h2>
+<div class="bank-credit-info">
+<p>Лимит: <strong id="bank-val-limit">30 000 ₽</strong></p>
+<p>Текущий долг: <strong id="bank-val-debt" class="danger-text">0 ₽</strong></p>
+<p>Доступный кредит: <strong id="bank-val-avail" class="success-text">30 000 ₽</strong></p>
+</div>
+<p class="panel-note">При каждом использовании кредита начисляется разовая надбавка 10%.</p>
+</section>
+</div>
+<div class="bank-grid" style="margin-top:22px;">
+<section class="panel">
+<h2 class="panel-title">Перевод Credit → Debit</h2>
+<form id="bank-form-c2d" class="stack">
+<input id="bank-input-c2d" class="field" type="text" inputmode="numeric" placeholder="Сумма перевода">
+<button type="submit" class="primary wide">Получить на Debit (+10% комиссии)</button>
+</form>
+</section>
+<section class="panel">
+<h2 class="panel-title">Погашение Debit → Credit</h2>
+<form id="bank-form-d2c" class="stack">
+<input id="bank-input-d2c" class="field" type="text" inputmode="numeric" placeholder="Сумма погашения">
+<button type="submit" class="wide">Погасить задолженность</button>
+</form>
+</section>
+</div>
+<p class="message" id="bank-op-feedback" style="text-align:center;margin:16px 0;"></p>
+<section class="panel" style="margin-top:22px;">
+<h2 class="panel-title">История финансовых операций</h2>
+<div id="bank-tx-history" class="transactions-list"></div>
+</section>
+</section>
+
+<!-- 5. CHECKOUT -->
+<section class="view" id="view-checkout" hidden>
+<section class="panel">
+<h2 class="panel-title">Оформление покупки</h2>
+<div class="checkout-grid">
+<div class="checkout-summary">
+<h3 class="control-label" style="margin-bottom:12px;">Состав заказа</h3>
+<div id="chk-items-list"></div>
+<p class="checkout-total">Итого: <strong id="chk-total-sum">0 ₽</strong></p>
+</div>
+<form id="chk-submit-form" class="stack" novalidate>
+<label class="filter-field">
+<span class="control-label">Имя получателя</span>
+<input id="chk-input-name" class="field" type="text" placeholder="Алексей">
+</label>
+<label class="filter-field">
+<span class="control-label">Адрес доставки</span>
+<input id="chk-input-addr" class="field" type="text" placeholder="Учебная, 10">
+</label>
+<fieldset class="payment">
+<legend class="control-label">Способ списания</legend>
+<label class="payment-option">
+<input type="radio" name="chk-pay-opt" value="Debit">
+<span><strong>Debit</strong> — за собственные средства</span>
+</label>
+<label class="payment-option">
+<input type="radio" name="chk-pay-opt" value="Credit">
+<span><strong>Credit</strong> — в счёт кредита (+10% комиссии)</span>
+</label>
+</fieldset>
+<p class="message" id="chk-error-feedback"></p>
+<div class="cart-buttons">
+<button type="submit" class="primary">Подтвердить заказ</button>
+<button type="button" id="chk-back-btn">Назад в корзину</button>
+</div>
+</form>
+</div>
+</section>
+</section>
+
+<!-- 6. ИСТОРИЯ -->
+<section class="view" id="view-history" hidden>
+<section class="panel">
+<h2 class="panel-title">История заказов покупателя</h2>
+<p class="catalog-empty" id="hist-no-auth" hidden>Войдите в кабинет, чтобы увидеть историю заказов.</p>
+<div id="hist-orders-container"></div>
+</section>
+</section>
+
+<!-- 7. АДМИНКА -->
+<section class="view" id="view-admin" hidden>
+<div class="admin-subnav">
+<button class="active" id="adm-btn-tab-prods" type="button" data-tab="adm-tab-prods">Управление товарами</button>
+<button id="adm-btn-tab-cats" type="button" data-tab="adm-tab-cats">Категории</button>
+<button id="adm-btn-tab-orders" type="button" data-tab="adm-tab-orders">Заказы и Стадии</button>
+<button id="adm-btn-tab-stats" type="button" data-tab="adm-tab-stats">Аналитика продаж</button>
+</div>
+
+<div class="admin-section" id="adm-tab-prods">
+<section class="panel">
+<h3 class="panel-title">Товары каталога</h3>
+<div class="table-scroll">
+<table class="data-table" id="adm-table-products">
+<thead>
+<tr><th>ID</th><th>Название</th><th>Категория</th><th>Цена</th><th>Состояние</th><th>Действия</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+<hr style="border:0;border-top:1px dotted var(--gold);margin:24px 0;">
+<h3 class="panel-title" id="adm-prod-title">Новый товар / Редактирование</h3>
+<form id="adm-form-prod" class="stack">
+<input type="hidden" id="adm-input-pid">
+<input id="adm-input-pname" class="field" type="text" placeholder="Название (мин. 2 символа)">
+<select id="adm-select-pcat" class="field"></select>
+<input id="adm-input-pprice" class="field" type="text" inputmode="numeric" placeholder="Цена в рублях (целое положительное)">
+<p class="message" id="adm-prod-err"></p>
+<div style="display:flex;gap:10px;">
+<button type="submit" class="primary">Сохранить</button>
+<button type="button" id="adm-prod-reset-btn">Сбросить</button>
+</div>
+</form>
+</section>
+</div>
+
+<div class="admin-section" id="adm-tab-cats" hidden>
+<section class="panel">
+<h3 class="panel-title">Категории каталога</h3>
+<div id="adm-cats-wrapper" style="margin-bottom:20px;"></div>
+<form id="adm-form-add-cat" class="stack">
+<input id="adm-input-new-cat" class="field" type="text" placeholder="Название новой категории (мин. 2 символа)">
+<button type="submit" class="primary">Добавить категорию</button>
+</form>
+</section>
+</div>
+
+<div class="admin-section" id="adm-tab-orders" hidden>
+<section class="panel">
+<h3 class="panel-title">Обработка заказов</h3>
+<div class="button-group" style="margin-bottom:16px;">
+<button id="adm-f-all" class="active" type="button" data-filter="all">Все</button>
+<button id="adm-f-paid" type="button" data-filter="paid">Оплаченные</button>
+<button id="adm-f-unpaid" type="button" data-filter="unpaid">Неоплаченные</button>
+</div>
+<div id="adm-orders-container" class="table-scroll"></div>
+</section>
+</div>
+
+<div class="admin-section" id="adm-tab-stats" hidden>
+<section class="panel">
+<h3 class="panel-title">Статистика выручки и рейтинг</h3>
+<div class="analytics-metrics-grid" id="adm-analytics-grid"></div>
+<h4 style="margin:22px 0 10px;text-transform:uppercase;letter-spacing:0.16em;">Топ-5 популярных товаров</h4>
+<ol class="top-list" id="adm-top5-list"></ol>
+</section>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<span>Торговый дом «Online Shopping» · MMXXVI · Modular Release v7.0</span>
+</footer>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
