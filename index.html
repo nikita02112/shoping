@@ -1,254 +1,1369 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Shopping — кабинет и оформление заказа</title>
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Shopping v6.0 Final — Торговый Дом</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ================= ONLINE SHOPPING — СТИЛИ ================= */
+:root {
+--ivory:#f2ecdf; --paper:#fbf8f0; --ink:#2a241b; --ink-soft:#7a7060;
+--green:#1e3a2f; --green-dark:#13251e; --green-light:#2d5746;
+--gold:#b08d57; --gold-soft:#cdb285; --gold-light:#e8dbbe;
+--burgundy:#6e2b2b; --burgundy-dim:#8b3a3a;
+--rule:rgba(176,141,87,0.45); --shadow:0 12px 30px rgba(42,36,27,0.12);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scrollbar-width: thin; scrollbar-color: var(--green) rgba(176,141,87,.14); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: rgba(176,141,87,.14); border-left: 1px solid rgba(176,141,87,.28); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--green-light), var(--green)); border: 2px solid var(--paper); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--gold), var(--gold-soft)); }
+::-webkit-scrollbar-corner { background: transparent; }
+body {
+margin: 0; font-family: 'Cormorant Garamond', Georgia, serif;
+background-color: var(--ivory);
+background-image:
+radial-gradient(900px 420px at 50% -120px, rgba(255,255,255,0.7), transparent 75%),
+repeating-linear-gradient(0deg, rgba(42,36,27,0.025) 0 1px, transparent 1px 4px);
+color: var(--ink); min-height: 100vh; line-height: 1.5;
+}
+::selection { background: var(--green); color: var(--paper); }
+.header { position: relative; background: linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%); color: var(--paper); padding: 44px 20px 34px; text-align: center; border-bottom: 3px double var(--gold); box-shadow: inset 0 -18px 40px rgba(0,0,0,0.28); }
+.house { margin: 0 0 12px; color: var(--gold-soft); font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+.monogram { width: 58px; height: 58px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--gold-soft); outline: 1px solid rgba(205,178,133,0.45); outline-offset: 4px; border-radius: 50%; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; letter-spacing: 0.08em; color: var(--gold-soft); }
+.header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 34px; text-transform: uppercase; letter-spacing: 0.14em; }
+.subtitle { margin: 8px 0 0; font-style: italic; font-size: 20px; letter-spacing: 0.06em; color: rgba(251,248,240,0.85); }
+.header-status { position: absolute; top: 22px; right: 26px; margin: 0; color: var(--gold-soft); font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.header-status::before { content: "◆"; margin-right: 7px; color: var(--gold); font-size: 9px; vertical-align: 1px; }
+.ornament { margin-top: 14px; color: var(--gold-soft); font-size: 17px; }
+.nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; padding: 16px 18px 14px; background: rgba(251,248,240,0.55); border-bottom: 3px double var(--gold); }
+.nav-button { padding: 6px 2px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ink-soft); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 12px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease; }
+.nav-button:hover { color: var(--green); border-bottom-color: var(--gold); }
+.nav-button.active { color: var(--green); border-bottom-color: var(--green); }
+.nav-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; margin-left: 5px; padding: 0 5px; border: 1px solid var(--gold); border-radius: 50%; color: var(--burgundy); font-size: 10px; font-weight: 700; }
+.admin-nav-item { color: var(--burgundy) !important; font-weight: 700 !important; }
+.container { max-width: 1080px; margin: 34px auto; padding: 0 18px; }
+.view { animation: viewIn 0.22s ease-out; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.panel { position: relative; background: var(--paper); border: 3px double var(--gold); border-radius: 2px; padding: 24px 28px 22px; box-shadow: var(--shadow); }
+.panel-title { margin: 0 0 16px; padding-bottom: 10px; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--green); border-bottom: 1px solid var(--rule); }
+.panel-note { margin: 10px 0 0; font-size: 13px; font-style: italic; text-align: center; color: var(--ink-soft); }
+button { padding: 9px 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--green); background: transparent; border: 1px solid var(--gold); border-radius: 2px; cursor: pointer; transition: all 0.2s ease; }
+button:hover { background: rgba(176,141,87,0.16); }
+button:active { transform: translateY(1px); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+button.primary { background: var(--green); border-color: var(--green); color: var(--paper); box-shadow: inset 0 0 0 1px rgba(205,178,133,0.5); }
+button.primary:hover { background: var(--green-dark); }
+button.active { background: var(--green); border-color: var(--green); color: var(--paper); box-shadow: inset 0 0 0 1px var(--gold-soft); }
+button.wide { width: 100%; }
+.field { width: 100%; padding: 10px 14px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; color: var(--ink); background: rgba(255,255,255,0.65); border: 1px solid var(--gold); border-radius: 2px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.field:focus { border-color: var(--green); box-shadow: 0 0 0 2px rgba(30,58,47,0.14); }
+.stack { display: flex; flex-direction: column; gap: 13px; }
+.message { min-height: 22px; margin: 8px 0 0; font-size: 14px; font-style: italic; color: var(--burgundy); }
+.storage-message { margin-bottom: 20px; padding: 12px 16px; border: 1px solid var(--burgundy); background: rgba(110,43,43,0.08); }
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; margin-bottom: 22px; }
+.control-block { display: flex; flex-direction: column; gap: 9px; }
+.control-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.28em; color: var(--ink-soft); }
+.button-group { display: flex; flex-wrap: wrap; gap: 7px; }
+.filters { border-top: 3px double var(--gold); border-bottom: 1px solid var(--rule); padding: 16px 2px 10px; margin-bottom: 18px; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.filter-field { display: flex; flex-direction: column; gap: 7px; }
+.filter-search { flex: 1 1 280px; }
+.filter-actions { display: flex; gap: 8px; margin-left: auto; }
+.counter { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.24em; color: var(--ink-soft); }
+.counter::before, .counter::after { content: ""; height: 1px; width: 58px; }
+.counter::before { background: linear-gradient(to right, transparent, var(--gold)); }
+.counter::after  { background: linear-gradient(to left, transparent, var(--gold)); }
+.catalog { position: relative; background: var(--paper); border: 3px double var(--gold); border-radius: 2px; padding: 28px 34px; min-height: 120px; box-shadow: var(--shadow); }
+.catalog::before, .catalog::after { position: absolute; color: var(--gold-soft); font-size: 15px; }
+.catalog::before { content: "❦"; top: 10px; left: 12px; }
+.catalog::after  { content: "❦"; bottom: 10px; right: 12px; }
+.catalog-row { display: flex; align-items: baseline; gap: 12px; padding: 12px 2px; border-bottom: 1px solid rgba(176,141,87,0.38); }
+.catalog-row:last-child { border-bottom: none; }
+.row-main { display: flex; align-items: baseline; gap: 10px; }
+.row-name { font-size: 19px; font-weight: 600; letter-spacing: 0.02em; }
+.row-id { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.row-leader { flex: 1; border-bottom: 1px dotted rgba(122,112,96,0.6); transform: translateY(-4px); }
+.row-category { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ink-soft); white-space: nowrap; }
+.row-price { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600; color: var(--burgundy); white-space: nowrap; }
+.row-more { padding: 4px 10px; font-size: 11px; letter-spacing: 0.14em; white-space: nowrap; }
+.catalog-empty { text-align: center; font-style: italic; font-size: 20px; color: var(--ink-soft); padding: 36px 0; }
+.lower { display: grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr); gap: 24px; margin-top: 24px; }
+.details-controls { display: flex; gap: 8px; margin-bottom: 14px; }
+.field-id { width: 84px; flex: 0 0 84px; text-align: center; }
+.details { min-height: 90px; padding: 12px 2px; border-top: 1px dotted rgba(176,141,87,0.55); border-bottom: 1px dotted rgba(176,141,87,0.55); }
+.details-empty { display: flex; align-items: center; justify-content: center; font-style: italic; font-size: 18px; color: var(--ink-soft); }
+.detail-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 16px; }
+.detail-label { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+.detail-value { font-size: 16px; font-weight: 600; color: var(--ink); }
+.mini-cart-lines { border-top: 1px dotted rgba(176,141,87,0.55); margin-top: 6px; }
+.mini-cart-line { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; margin: 0; }
+.mini-cart-line span { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+.mini-cart-line strong { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; }
+.mini-cart-total { font-family: 'Playfair Display', Georgia, serif; font-size: 28px; font-weight: 600; color: var(--burgundy); text-align: right; margin: 14px 0 6px; }
+.cart-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 12px; padding: 11px 0; border-bottom: 1px dotted rgba(176,141,87,0.5); }
+.cart-row:last-child { border-bottom: none; }
+.cart-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.cart-name { font-size: 18px; font-weight: 600; }
+.cart-sum { font-family: 'Playfair Display', Georgia, serif; font-size: 17px; font-weight: 600; color: var(--burgundy); white-space: nowrap; }
+.cart-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 5px; flex-wrap: wrap; }
+.cart-actions button { padding: 4px 10px; font-size: 11px; }
+.totals { border-top: 3px double rgba(176,141,87,0.55); margin-top: 16px; padding-top: 12px; }
+.totals-line { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.total-sum { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; color: var(--burgundy); text-align: right; margin-top: 6px; }
+.cart-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.cart-buttons button { flex: 1 1 180px; }
+.account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.account-card { text-align: center; padding: 36px 28px 30px; }
+.client-seal { width: 50px; height: 50px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--gold); outline: 1px solid rgba(176,141,87,0.35); outline-offset: 3px; border-radius: 50%; color: var(--green); font-family: 'Playfair Display', Georgia, serif; font-size: 17px; }
+.client-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; }
+.client-name { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 36px; color: var(--green); overflow-wrap: anywhere; }
+.client-email { margin: 6px 0 0; font-style: italic; color: var(--ink-soft); overflow-wrap: anywhere; }
+.client-orders { margin: 20px auto; padding: 12px 0; max-width: 440px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 15px; }
+.client-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.bank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.bank-account-card { text-align: center; }
+.bank-balance-label { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.bank-balance-val { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 700; color: var(--green); margin: 8px 0 16px; }
+.bank-credit-info { text-align: left; border-top: 1px dotted var(--gold); border-bottom: 1px dotted var(--gold); padding: 10px 0; margin-bottom: 14px; }
+.bank-credit-info p { margin: 6px 0; display: flex; justify-content: space-between; font-size: 15px; }
+.danger-text { color: var(--burgundy) !important; font-weight: 600; }
+.success-text { color: var(--green) !important; font-weight: 600; }
+.transactions-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 4px; }
+.tx-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 4px; border-bottom: 1px dotted var(--rule); font-size: 14px; }
+.tx-type { font-weight: 600; color: var(--green); }
+.tx-amount { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; color: var(--burgundy); white-space: nowrap; }
+.checkout-grid { display: grid; grid-template-columns: 1fr 0.95fr; gap: 26px; }
+.checkout-item { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px dotted rgba(176,141,87,0.5); font-size: 16px; }
+.checkout-total { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 3px double var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+.checkout-total strong { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; color: var(--burgundy); }
+.payment { border: 1px solid var(--gold); padding: 12px 14px; margin: 0; }
+.payment legend { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); padding: 0 6px; }
+.payment-option { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; }
+.payment-option + .payment-option { border-top: 1px solid var(--rule); }
+.payment-option input { accent-color: var(--green); }
+.order-card { padding: 20px 22px; border: 3px double var(--gold); background: var(--paper); margin-bottom: 18px; }
+.order-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.order-number { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; color: var(--green); }
+.order-status { font-size: 10px; font-weight: 700; padding: 4px 8px; border: 1px solid; letter-spacing: 0.16em; text-transform: uppercase; }
+.order-meta { font-size: 13px; color: var(--ink-soft); font-style: italic; margin: 9px 0 12px; overflow-wrap: anywhere; }
+.order-item { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; padding: 6px 0; border-bottom: 1px dotted rgba(176,141,87,0.45); }
+.order-total { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; color: var(--burgundy); text-align: right; margin-top: 12px; font-weight: 600; }
+.order-pay-btn { margin-top: 10px; font-size: 13px; }
+.admin-subnav { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 22px; }
+.admin-subnav button.active { background: var(--green); color: var(--paper); }
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 18px; }
+.table-scroll .data-table { min-width: 640px; margin-bottom: 0; }
+.data-table th, .data-table td { border: 1px solid var(--rule); padding: 9px 12px; text-align: left; }
+.data-table th { background: rgba(176,141,87,0.1); font-family: 'Playfair Display', Georgia, serif; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; }
+.data-table tr.archived-row { opacity: 0.6; background: rgba(110,43,43,0.05); }
+.data-table td button { padding: 4px 10px; font-size: 11px; margin: 2px 2px 2px 0; }
+.cat-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 0; border-bottom: 1px dotted var(--gold); }
+.cat-row button { padding: 4px 10px; font-size: 11px; }
+.analytics-metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.metric-box { background: rgba(255,255,255,0.7); border: 1px solid var(--gold); padding: 14px 12px; text-align: center; }
+.metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-soft); font-weight: 600; }
+.metric-val { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; color: var(--burgundy); margin-top: 6px; font-weight: 600; }
+.top-list { padding-left: 22px; line-height: 1.8; font-size: 16px; }
+.footer { text-align: center; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-soft); padding: 34px 10px 44px; }
+@media (max-width: 860px) { .checkout-grid, .lower, .bank-grid, .account-grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+.header h1 { font-size: 26px; }
+.header-status { position: static; margin-top: 10px; }
+.controls { flex-direction: column; }
+.nav { gap: 4px 16px; }
+.nav-button { font-size: 10px; }
+.catalog { padding: 22px 18px; }
+.row-leader { display: none; }
+}
+@media (max-width: 480px) {
+.catalog-row { flex-wrap: wrap; row-gap: 4px; }
+.row-more { margin-left: auto; }
+.filter-actions { margin-left: 0; width: 100%; }
+.filter-actions button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
 <body>
+<header class="header">
+<p class="house">Торговый дом · осн. MMXXVI</p>
+<div class="monogram">OS</div>
+<h1>Online Shopping</h1>
+<p class="subtitle">Итоговый релиз Frontend v6.0</p>
+<p class="header-status" id="auth-status">Гость</p>
+<div class="ornament">❦</div>
+</header>
 
-  <header class="header">
-    <p class="house">Торговый дом · осн. MMXXVI</p>
-    <div class="monogram">OS</div>
-    <h1>Online Shopping</h1>
-    <p class="subtitle">Каталог · Корзина · Личный кабинет</p>
-    <p class="header-status" id="auth-status">Гость</p>
-    <div class="ornament">❦</div>
-  </header>
+<nav class="nav" aria-label="Разделы торгового дома">
+<button class="nav-button active" type="button" data-view="catalog">Каталог</button>
+<button class="nav-button" type="button" data-view="cart">Корзина <span class="nav-badge" id="cart-badge">0</span></button>
+<button class="nav-button" type="button" data-view="account">Кабинет</button>
+<button class="nav-button" type="button" data-view="bank">Банк</button>
+<button class="nav-button" type="button" data-view="history">Заказы</button>
+<button class="nav-button admin-nav-item" id="admin-main-nav" type="button" data-view="admin" hidden>Админка</button>
+</nav>
 
-  <nav class="nav" aria-label="Разделы магазина">
-    <button class="nav-button active" type="button" data-view="catalog">Каталог</button>
-    <button class="nav-button" type="button" data-view="cart">Корзина <span class="nav-badge" id="cart-badge">0</span></button>
-    <button class="nav-button" type="button" data-view="account">Личный кабинет</button>
-    <button class="nav-button" type="button" data-view="history">История заказов</button>
-  </nav>
+<main class="container">
+<p class="message storage-message" id="global-storage-msg" hidden></p>
 
-  <main class="container">
-    <p class="message storage-message" id="storage-message" hidden></p>
+<!-- 1. КАТАЛОГ -->
+<section class="view" id="view-catalog">
+<div class="controls">
+<div class="control-block">
+<span class="control-label">Категория</span>
+<div class="button-group" id="cat-button-group"></div>
+</div>
+<div class="control-block">
+<span class="control-label">Сортировка по цене</span>
+<div class="button-group">
+<button id="sort-asc" type="button">По возрастанию</button>
+<button id="sort-desc" type="button">По убыванию</button>
+</div>
+</div>
+</div>
+<div class="filters">
+<div class="filter-row">
+<label class="filter-field filter-search">
+<span class="control-label">Поиск по названию</span>
+<input id="catalog-search" class="field" type="search" placeholder="Например, лампа">
+</label>
+<label class="filter-field">
+<span class="control-label">Цена от, ₽</span>
+<input id="catalog-pmin" class="field" type="text" inputmode="numeric" placeholder="—">
+</label>
+<label class="filter-field">
+<span class="control-label">Цена до, ₽</span>
+<input id="catalog-pmax" class="field" type="text" inputmode="numeric" placeholder="—">
+</label>
+<div class="filter-actions">
+<button id="catalog-apply-btn" type="button" class="primary">Применить</button>
+<button id="catalog-reset-btn" type="button">Сбросить</button>
+</div>
+</div>
+<p class="message" id="catalog-filter-msg"></p>
+</div>
+<div class="counter" id="catalog-counter">Найдено: 0</div>
+<section class="catalog" id="catalog-grid"></section>
+<div class="lower">
+<section class="panel">
+<h2 class="panel-title">Карточка товара</h2>
+<div class="details-controls">
+<input id="manual-details-id" class="field field-id" type="number" placeholder="ID">
+<button id="manual-details-btn" type="button">Показать</button>
+</div>
+<div id="product-card-details" class="details details-empty">Товар не выбран</div>
+<button id="add-selected-to-cart" class="primary wide" type="button" style="margin-top:14px;">Добавить в корзину</button>
+<p class="message" id="product-card-msg"></p>
+</section>
+<section class="panel">
+<h2 class="panel-title">Корзина (сводка)</h2>
+<div class="mini-cart-lines">
+<p class="mini-cart-line"><span>Позиций</span><strong id="mini-pos-cnt">0</strong></p>
+<p class="mini-cart-line"><span>Единиц</span><strong id="mini-unit-cnt">0</strong></p>
+</div>
+<p class="mini-cart-total" id="mini-sum-val">0 ₽</p>
+<button id="go-to-cart-btn" class="primary wide" type="button">Открыть корзину</button>
+</section>
+</div>
+</section>
 
-    <section class="view" id="view-catalog">
-      <section class="controls" aria-label="Категории и сортировка">
-        <div class="control-block">
-          <span class="control-label">Категория</span>
-          <div class="button-group">
-            <button id="btn-all" type="button">Все товары</button>
-            <button id="btn-electronics" type="button">Электроника</button>
-            <button id="btn-clothes" type="button">Одежда</button>
-            <button id="btn-home" type="button">Дом</button>
+<!-- 2. КОРЗИНА -->
+<section class="view" id="view-cart" hidden>
+<section class="panel">
+<h2 class="panel-title">Ваша корзина</h2>
+<div class="cart" id="cart-container"></div>
+<div class="cart-tools" style="margin-top:16px;padding-top:12px;border-top:1px dotted var(--rule);">
+<span class="control-label">Операции по ID</span>
+<div style="display:flex;gap:8px;margin-top:6px;">
+<input id="cart-item-id" class="field field-id" type="number" placeholder="ID">
+<button id="btn-cart-dec" type="button">−</button>
+<button id="btn-cart-inc" type="button">+</button>
+<button id="btn-cart-del" type="button">Удалить</button>
+</div>
+</div>
+<p class="message" id="cart-status-msg"></p>
+<div class="totals">
+<div class="totals-line">
+<span id="cart-pos-label">Позиций: 0</span>
+<span id="cart-unit-label">Единиц: 0</span>
+</div>
+<div class="total-sum" id="cart-total-sum">Итого: 0 ₽</div>
+</div>
+<div class="cart-buttons">
+<button id="cart-clear-btn" type="button">Очистить корзину</button>
+<button id="cart-checkout-btn" class="primary" type="button">Оформить заказ</button>
+</div>
+</section>
+</section>
+
+<!-- 3. КАБИНЕТ -->
+<section class="view" id="view-account" hidden>
+<div class="account-grid" id="account-auth-forms">
+<section class="panel">
+<h2 class="panel-title">Регистрация</h2>
+<form id="reg-form" class="stack" novalidate>
+<label class="filter-field">
+<span class="control-label">Имя</span>
+<input id="reg-name" class="field" type="text" placeholder="Алексей" autocomplete="name">
+</label>
+<label class="filter-field">
+<span class="control-label">Email</span>
+<input id="reg-email" class="field" type="email" placeholder="student@example.com" autocomplete="email">
+</label>
+<p class="message" id="reg-error-msg"></p>
+<button type="submit" class="primary wide">Зарегистрироваться</button>
+</form>
+</section>
+<section class="panel">
+<h2 class="panel-title">Учебный вход</h2>
+<form id="log-form" class="stack" novalidate>
+<label class="filter-field">
+<span class="control-label">Email</span>
+<input id="log-email" class="field" type="email" placeholder="student@example.com" autocomplete="email">
+</label>
+<p class="message" id="log-error-msg"></p>
+<button type="submit" class="wide">Войти</button>
+</form>
+</section>
+</div>
+<section class="panel account-card" id="account-dashboard" hidden>
+<div class="client-seal">OS</div>
+<p class="client-kicker">Профиль покупателя</p>
+<h2 class="client-name" id="acc-disp-name"></h2>
+<p class="client-email" id="acc-disp-email"></p>
+<p class="client-orders" id="acc-disp-orders"></p>
+<div class="client-actions">
+<button id="acc-btn-bank" class="primary" type="button">Банк и Счета</button>
+<button id="acc-btn-orders" type="button">Мои Заказы</button>
+<button id="acc-btn-admin-toggle" class="admin-nav-item" type="button">Режим администратора</button>
+<button id="acc-btn-logout" type="button">Выйти</button>
+</div>
+</section>
+</section>
+
+<!-- 4. БАНК -->
+<section class="view" id="view-bank" hidden>
+<div class="bank-grid">
+<section class="panel bank-account-card">
+<h2 class="panel-title">Дебетовый счёт (Debit)</h2>
+<p class="bank-balance-label">Собственные средства</p>
+<p class="bank-balance-val" id="bank-val-debit">10 000 ₽</p>
+<form id="bank-form-topup">
+<input id="bank-input-topup" class="field" type="text" inputmode="numeric" placeholder="Сумма пополнения (руб)">
+<button type="submit" class="primary" style="margin-top:10px;">Пополнить Debit</button>
+</form>
+</section>
+<section class="panel bank-account-card">
+<h2 class="panel-title">Кредитный счёт (Credit)</h2>
+<div class="bank-credit-info">
+<p>Лимит: <strong id="bank-val-limit">30 000 ₽</strong></p>
+<p>Текущий долг: <strong id="bank-val-debt" class="danger-text">0 ₽</strong></p>
+<p>Доступный кредит: <strong id="bank-val-avail" class="success-text">30 000 ₽</strong></p>
+</div>
+<p class="panel-note">При каждом использовании кредита начисляется разовая надбавка 10%.</p>
+</section>
+</div>
+<div class="bank-grid" style="margin-top:22px;">
+<section class="panel">
+<h2 class="panel-title">Перевод Credit → Debit</h2>
+<form id="bank-form-c2d" class="stack">
+<input id="bank-input-c2d" class="field" type="text" inputmode="numeric" placeholder="Сумма перевода">
+<button type="submit" class="primary wide">Получить на Debit (+10% комиссии)</button>
+</form>
+</section>
+<section class="panel">
+<h2 class="panel-title">Погашение Debit → Credit</h2>
+<form id="bank-form-d2c" class="stack">
+<input id="bank-input-d2c" class="field" type="text" inputmode="numeric" placeholder="Сумма погашения">
+<button type="submit" class="wide">Погасить задолженность</button>
+</form>
+</section>
+</div>
+<p class="message" id="bank-op-feedback" style="text-align:center;margin:16px 0;"></p>
+<section class="panel" style="margin-top:22px;">
+<h2 class="panel-title">История финансовых операций</h2>
+<div id="bank-tx-history" class="transactions-list"></div>
+</section>
+</section>
+
+<!-- 5. CHECKOUT -->
+<section class="view" id="view-checkout" hidden>
+<section class="panel">
+<h2 class="panel-title">Оформление покупки</h2>
+<div class="checkout-grid">
+<div>
+<h3 class="control-label" style="margin-bottom:12px;">Состав заказа</h3>
+<div id="chk-items-list"></div>
+<p class="checkout-total">Итого: <strong id="chk-total-sum">0 ₽</strong></p>
+</div>
+<form id="chk-submit-form" class="stack" novalidate>
+<label class="filter-field">
+<span class="control-label">Имя получателя</span>
+<input id="chk-input-name" class="field" type="text" placeholder="Алексей">
+</label>
+<label class="filter-field">
+<span class="control-label">Адрес доставки</span>
+<input id="chk-input-addr" class="field" type="text" placeholder="Учебная, 10">
+</label>
+<fieldset class="payment">
+<legend class="control-label">Способ списания</legend>
+<label class="payment-option">
+<input type="radio" name="chk-pay-opt" value="Debit">
+<span><strong>Debit</strong> — за собственные средства</span>
+</label>
+<label class="payment-option">
+<input type="radio" name="chk-pay-opt" value="Credit">
+<span><strong>Credit</strong> — в счёт кредита (+10% комиссии)</span>
+</label>
+</fieldset>
+<p class="message" id="chk-error-feedback"></p>
+<div class="cart-buttons">
+<button type="submit" class="primary">Подтвердить заказ</button>
+<button type="button" id="chk-back-btn">Назад в корзину</button>
+</div>
+</form>
+</div>
+</section>
+</section>
+
+<!-- 6. ИСТОРИЯ -->
+<section class="view" id="view-history" hidden>
+<section class="panel">
+<h2 class="panel-title">История заказов покупателя</h2>
+<p class="catalog-empty" id="hist-no-auth" hidden>Войдите в кабинет, чтобы увидеть историю заказов.</p>
+<div id="hist-orders-container"></div>
+</section>
+</section>
+
+<!-- 7. АДМИНКА -->
+<section class="view" id="view-admin" hidden>
+<div class="admin-subnav">
+<button class="active" id="adm-btn-tab-prods" type="button" data-tab="adm-tab-prods">Управление товарами</button>
+<button id="adm-btn-tab-cats" type="button" data-tab="adm-tab-cats">Категории</button>
+<button id="adm-btn-tab-orders" type="button" data-tab="adm-tab-orders">Заказы и Стадии</button>
+<button id="adm-btn-tab-stats" type="button" data-tab="adm-tab-stats">Аналитика продаж</button>
+</div>
+
+<div class="admin-section" id="adm-tab-prods">
+<section class="panel">
+<h3 class="panel-title">Товары каталога</h3>
+<div class="table-scroll">
+<table class="data-table" id="adm-table-products">
+<thead><tr><th>ID</th><th>Название</th><th>Категория</th><th>Цена</th><th>Состояние</th><th>Действия</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<hr style="border:0;border-top:1px dotted var(--gold);margin:24px 0;">
+<h3 class="panel-title" id="adm-prod-title">Новый товар / Редактирование</h3>
+<form id="adm-form-prod" class="stack">
+<input type="hidden" id="adm-input-pid">
+<input id="adm-input-pname" class="field" type="text" placeholder="Название (мин. 2 символа)">
+<select id="adm-select-pcat" class="field"></select>
+<input id="adm-input-pprice" class="field" type="text" inputmode="numeric" placeholder="Цена в рублях (целое положительное)">
+<p class="message" id="adm-prod-err"></p>
+<div style="display:flex;gap:10px;">
+<button type="submit" class="primary">Сохранить</button>
+<button type="button" id="adm-prod-reset-btn">Сбросить</button>
+</div>
+</form>
+</section>
+</div>
+
+<div class="admin-section" id="adm-tab-cats" hidden>
+<section class="panel">
+<h3 class="panel-title">Категории каталога</h3>
+<div id="adm-cats-wrapper" style="margin-bottom:20px;"></div>
+<form id="adm-form-add-cat" class="stack">
+<input id="adm-input-new-cat" class="field" type="text" placeholder="Название новой категории (мин. 2 символа)">
+<button type="submit" class="primary">Добавить категорию</button>
+</form>
+</section>
+</div>
+
+<div class="admin-section" id="adm-tab-orders" hidden>
+<section class="panel">
+<h3 class="panel-title">Обработка заказов</h3>
+<div class="button-group" style="margin-bottom:16px;">
+<button id="adm-f-all" class="active" type="button" data-filter="all">Все</button>
+<button id="adm-f-paid" type="button" data-filter="paid">Оплаченные</button>
+<button id="adm-f-unpaid" type="button" data-filter="unpaid">Неоплаченные</button>
+</div>
+<div id="adm-orders-container" class="table-scroll"></div>
+</section>
+</div>
+
+<div class="admin-section" id="adm-tab-stats" hidden>
+<section class="panel">
+<h3 class="panel-title">Статистика выручки и рейтинг</h3>
+<div class="analytics-metrics-grid" id="adm-analytics-grid"></div>
+<h4 style="margin:22px 0 10px;text-transform:uppercase;letter-spacing:0.16em;">Топ-5 популярных товаров</h4>
+<ol class="top-list" id="adm-top5-list"></ol>
+</section>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<span>Торговый дом «Online Shopping» · MMXXVI · Final Release v6.0</span>
+</footer>
+
+<script>
+/* =====================================================================
+   ONLINE SHOPPING — ВСЯ ЛОГИКА В ОДНОМ ФАЙЛЕ
+   Работает по двойному клику (file://). Сервер и модули не требуются.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------- 1. Константы и состояние ---------- */
+  const KEYS = {
+    PROFILE: "os_profile", CATALOG: "os_catalog", CART: "os_cart",
+    ORDERS: "os_orders", BANK: "os_bank", ORDER_ADMIN: "os_order_admin"
+  };
+  const FEE_RATE = 0.10, DEBIT_START = 10000, CREDIT_LIMIT = 30000;
+  const ALL = "Все товары";
+  const DEFAULT_CATEGORIES = ["Электроника", "Одежда", "Дом"];
+  const DEFAULT_PRODUCTS = [
+    { id: 1, name: "Ноутбук",          category: "Электроника", price: 85000, isArchived: false },
+    { id: 2, name: "Футболка",         category: "Одежда",      price: 1500,  isArchived: false },
+    { id: 3, name: "Чайник",           category: "Дом",         price: 2800,  isArchived: false },
+    { id: 4, name: "Телефон",          category: "Электроника", price: 35000, isArchived: false },
+    { id: 5, name: "Куртка",           category: "Одежда",      price: 6200,  isArchived: false },
+    { id: 6, name: "Настольная лампа", category: "Дом",         price: 3900,  isArchived: false },
+    { id: 7, name: "Наушники",         category: "Электроника", price: 4500,  isArchived: false },
+    { id: 8, name: "Джинсы",           category: "Одежда",      price: 3200,  isArchived: false },
+    { id: 9, name: "Кружка",           category: "Дом",         price: 650,   isArchived: false }
+  ];
+  const STAGE_NEXT = { NEW: "PROCESSING", PROCESSING: "SHIPPED", SHIPPED: "COMPLETED" };
+
+  const S = {
+    profile: null, isLoggedIn: false, isAdmin: false,
+    catalog: { products: [], categories: [], nextProductId: 10 },
+    cart: [], orders: [], bank: null, orderAdmin: {},
+    category: ALL, sort: null, search: "", minPrice: null, maxPrice: null,
+    selectedProductId: null, adminOrderFilter: "all"
+  };
+  const blocked = { catalog: false, bank: false };
+  const storageErrors = [];
+
+  /* ---------- 2. Утилиты ---------- */
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (v) => Number(v).toLocaleString("ru-RU") + " ₽";
+  const interestOf = (amount) => Math.round(amount * FEE_RATE);
+
+  function posInt(raw) {
+    if (typeof raw !== "string") return null;
+    const str = raw.trim();
+    if (!/^\d+$/.test(str)) return null;
+    const n = Number(str);
+    return (Number.isSafeInteger(n) && n > 0) ? n : null;
+  }
+  const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
+  /* ---------- 3. Хранилище ---------- */
+  function loadKey(key) {
+    let raw;
+    try { raw = localStorage.getItem(key); }
+    catch (e) { return { status: "error", value: null }; }
+    if (raw === null) return { status: "missing", value: null };
+    try { return { status: "ok", value: JSON.parse(raw) }; }
+    catch (e) { return { status: "error", value: null }; }
+  }
+  function saveKey(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch (e) { alert("Не удалось сохранить данные в localStorage. Изменение отменено."); return false; }
+  }
+  function saveCatalog() { return saveKey(KEYS.CATALOG, S.catalog); }
+  function saveCart() { return saveKey(KEYS.CART, S.cart); }
+
+  function loadAll() {
+    const p = loadKey(KEYS.PROFILE);
+    S.profile = (p.status === "ok" && isObj(p.value)) ? p.value : null;
+
+    const c = loadKey(KEYS.CATALOG);
+    if (c.status === "missing") {
+      S.catalog = {
+        products: DEFAULT_PRODUCTS.map((x) => ({ ...x })),
+        categories: DEFAULT_CATEGORIES.slice(),
+        nextProductId: 10
+      };
+      if (!saveCatalog()) { blocked.catalog = true; storageErrors.push("Каталог не сохранён: хранилище недоступно."); }
+    } else if (c.status === "ok" && isObj(c.value) && Array.isArray(c.value.products) && Array.isArray(c.value.categories)) {
+      const maxId = c.value.products.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0);
+      const next = Number(c.value.nextProductId);
+      S.catalog = {
+        products: c.value.products,
+        categories: c.value.categories,
+        nextProductId: (Number.isSafeInteger(next) && next > maxId) ? next : maxId + 1
+      };
+    } else {
+      blocked.catalog = true;
+      storageErrors.push("Ошибка чтения os_catalog: структура повреждена. Стартовые товары НЕ подменяют сохранённые данные.");
+      S.catalog = { products: [], categories: [], nextProductId: 10 };
+    }
+
+    const cart = loadKey(KEYS.CART);
+    S.cart = (cart.status === "ok" && Array.isArray(cart.value)) ? cart.value : [];
+
+    const orders = loadKey(KEYS.ORDERS);
+    S.orders = (orders.status === "ok" && Array.isArray(orders.value)) ? orders.value : [];
+
+    const b = loadKey(KEYS.BANK);
+    if (b.status === "ok" && isObj(b.value) && Number.isFinite(b.value.debitBalance)
+        && Number.isFinite(b.value.creditLimit) && Number.isFinite(b.value.creditDebt)
+        && Array.isArray(b.value.transactions)) {
+      S.bank = b.value;
+    } else if (b.status === "missing") {
+      S.bank = null;
+    } else {
+      blocked.bank = true;
+      storageErrors.push("Ошибка чтения os_bank: банковские данные повреждены. Стартовые деньги НЕ выдаются повторно.");
+      S.bank = null;
+    }
+
+    const oa = loadKey(KEYS.ORDER_ADMIN);
+    S.orderAdmin = (oa.status === "ok" && isObj(oa.value)) ? oa.value : {};
+
+    S.isLoggedIn = false;
+    S.isAdmin = false;
+
+    const box = $("#global-storage-msg");
+    if (storageErrors.length) { box.textContent = storageErrors.join(" "); box.hidden = false; }
+    else { box.hidden = true; box.textContent = ""; }
+  }
+
+  /* ---------- 4. Домен ---------- */
+  const productById = (id) => S.catalog.products.find((p) => p.id === id) || null;
+  const orderById = (id) => S.orders.find((o) => o.id === id) || null;
+  const availableCredit = () => S.bank ? S.bank.creditLimit - S.bank.creditDebt : 0;
+  const stageOf = (id) => S.orderAdmin[id] || "NEW";
+
+  function isOrderPaid(orderId) {
+    if (!S.bank || !Array.isArray(S.bank.transactions)) return false;
+    return S.bank.transactions.some((tx) =>
+      (tx.type === "PAYMENT_DEBIT" || tx.type === "PAYMENT_CREDIT") && tx.orderId === orderId);
+  }
+
+  function ensureBank() {
+    if (!S.profile || S.bank) return;
+    if (blocked.bank) return;
+    const bank = {
+      userEmail: S.profile.email, debitBalance: DEBIT_START,
+      creditLimit: CREDIT_LIMIT, creditDebt: 0, transactions: []
+    };
+    if (saveKey(KEYS.BANK, bank)) S.bank = bank;
+  }
+
+  function commitBank(next) {
+    if (blocked.bank) { alert("Банковские данные повреждены: операции заблокированы."); return false; }
+    if (!saveKey(KEYS.BANK, next)) return false;
+    S.bank = next;
+    return true;
+  }
+
+  function withTransaction(bank, type, amount, interest, orderId) {
+    const tx = {
+      id: bank.transactions.length + 1, createdAt: new Date().toISOString(),
+      type, amount, interest: interest || 0, orderId: orderId || null,
+      debitAfter: bank.debitBalance, debtAfter: bank.creditDebt
+    };
+    return { ...bank, transactions: [tx, ...bank.transactions] };
+  }
+
+  function cartCalculated() {
+    let units = 0, total = 0, hasUnavailable = false;
+    const items = [];
+    for (const line of S.cart) {
+      const p = productById(line.productId);
+      if (!p || p.isArchived) {
+        hasUnavailable = true;
+        items.push({
+          productId: line.productId, name: p ? p.name : "Товар снят с продажи",
+          price: p ? p.price : 0, quantity: line.quantity, isUnavailable: true
+        });
+      } else {
+        units += line.quantity; total += p.price * line.quantity;
+        items.push({ productId: p.id, name: p.name, price: p.price, quantity: line.quantity, isUnavailable: false });
+      }
+    }
+    return { items, units, total, hasUnavailable };
+  }
+
+  function visibleProducts() {
+    let list = S.catalog.products.filter((p) => !p.isArchived);
+    if (S.category !== ALL) list = list.filter((p) => p.category === S.category);
+    if (S.search) { const q = S.search.toLowerCase(); list = list.filter((p) => p.name.toLowerCase().includes(q)); }
+    if (S.minPrice !== null) list = list.filter((p) => p.price >= S.minPrice);
+    if (S.maxPrice !== null) list = list.filter((p) => p.price <= S.maxPrice);
+    if (S.sort === "asc") list = list.slice().sort((a, b) => a.price - b.price);
+    if (S.sort === "desc") list = list.slice().sort((a, b) => b.price - a.price);
+    return list;
+  }
+
+  function commitCatalog(next) {
+    if (blocked.catalog) { alert("Каталог повреждён: изменения заблокированы."); return false; }
+    if (!saveKey(KEYS.CATALOG, next)) return false;
+    S.catalog = next;
+    if (!next.categories.includes(S.category)) S.category = ALL;
+    if (S.selectedProductId && !next.products.some((p) => p.id === S.selectedProductId)) S.selectedProductId = null;
+    return true;
+  }
+
+  /* ---------- 5. Отрисовка ---------- */
+  function renderCatalog() {
+    const names = [ALL, ...S.catalog.categories];
+    $("#cat-button-group").innerHTML = names.map((n) =>
+      `<button type="button" data-cat="${esc(n)}" class="${n === S.category ? "active" : ""}">${esc(n)}</button>`).join("");
+    $("#sort-asc").classList.toggle("active", S.sort === "asc");
+    $("#sort-desc").classList.toggle("active", S.sort === "desc");
+
+    const list = visibleProducts();
+    $("#catalog-counter").textContent = "Найдено: " + list.length;
+    $("#catalog-grid").innerHTML = list.length === 0
+      ? '<p class="catalog-empty">Товары не найдены</p>'
+      : list.map((p) => `
+        <div class="catalog-row">
+          <div class="row-main"><span class="row-name">${esc(p.name)}</span><span class="row-id">ID ${p.id}</span></div>
+          <span class="row-leader"></span>
+          <span class="row-category">${esc(p.category)}</span>
+          <span class="row-price">${money(p.price)}</span>
+          <button type="button" class="row-more" data-act="details" data-id="${p.id}">Подробнее</button>
+        </div>`).join("");
+    renderMiniCart();
+  }
+
+  function renderProductCard(p) {
+    const box = $("#product-card-details");
+    if (!p) { box.classList.add("details-empty"); box.textContent = "Товар не выбран"; return; }
+    $("#manual-details-id").value = p.id;
+    box.classList.remove("details-empty");
+    box.innerHTML = `
+      <div class="detail-row"><span class="detail-label">ID</span><strong class="detail-value">${p.id}</strong></div>
+      <div class="detail-row"><span class="detail-label">Название</span><strong class="detail-value">${esc(p.name)}</strong></div>
+      <div class="detail-row"><span class="detail-label">Категория</span><strong class="detail-value">${esc(p.category)}</strong></div>
+      <div class="detail-row"><span class="detail-label">Цена</span><strong class="detail-value" style="color:var(--burgundy);font-family:'Playfair Display',serif;">${money(p.price)}</strong></div>`;
+  }
+
+  function renderMiniCart() {
+    const c = cartCalculated();
+    $("#cart-badge").textContent = c.units;
+    $("#mini-pos-cnt").textContent = c.items.length;
+    $("#mini-unit-cnt").textContent = c.units;
+    $("#mini-sum-val").textContent = money(c.total);
+  }
+
+  function renderCart() {
+    const c = cartCalculated();
+    $("#cart-container").innerHTML = c.items.length === 0
+      ? '<p class="catalog-empty">Корзина пуста</p>'
+      : c.items.map((it) => `
+        <div class="cart-row ${it.isUnavailable ? "archived-row" : ""}">
+          <div class="cart-head">
+            <span class="cart-name">${esc(it.name)}</span>
+            <span class="row-id">ID ${it.productId}</span>
+            ${it.isUnavailable ? '<span class="danger-text" style="font-size:11px;">[Товар в архиве — недоступен]</span>' : ""}
           </div>
-        </div>
-        <div class="control-block">
-          <span class="control-label">Сортировка по цене</span>
-          <div class="button-group">
-            <button id="btn-asc" type="button">По возрастанию</button>
-            <button id="btn-desc" type="button">По убыванию</button>
+          <span class="cart-sum">${money(it.price * it.quantity)}</span>
+          <div class="cart-actions">
+            <span style="font-size:13px;color:var(--ink-soft);margin-right:8px;">${money(it.price)} × ${it.quantity}</span>
+            <button type="button" data-act="dec" data-id="${it.productId}">−</button>
+            <button type="button" data-act="inc" data-id="${it.productId}">+</button>
+            <button type="button" data-act="del" data-id="${it.productId}">Удалить</button>
           </div>
-        </div>
-      </section>
+        </div>`).join("");
+    $("#cart-pos-label").textContent = "Позиций: " + c.items.length;
+    $("#cart-unit-label").textContent = "Единиц: " + c.units;
+    $("#cart-total-sum").textContent = "Итого: " + money(c.total);
+    $("#cart-status-msg").textContent = c.hasUnavailable ? "В корзине есть архивные позиции! Удалите их перед покупкой." : "";
+    renderMiniCart();
+  }
 
-      <section class="filters" aria-label="Поиск и фильтр по цене">
-        <div class="filter-row">
-          <label class="filter-field filter-search">
-            <span class="control-label">Поиск по названию</span>
-            <input id="search" class="field" type="search" placeholder="Например, лампа" autocomplete="off">
-          </label>
-          <label class="filter-field">
-            <span class="control-label">Цена от, ₽</span>
-            <input id="price-min" class="field" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
-          </label>
-          <label class="filter-field">
-            <span class="control-label">Цена до, ₽</span>
-            <input id="price-max" class="field" type="text" inputmode="decimal" autocomplete="off" placeholder="—">
-          </label>
-          <div class="filter-actions">
-            <button id="apply" type="button" class="primary">Применить</button>
-            <button id="reset" type="button">Сбросить фильтры</button>
+  function renderBank() {
+    $("#bank-op-feedback").textContent = "";
+    if (!S.isLoggedIn || !S.bank) {
+      ["#bank-val-debit", "#bank-val-limit", "#bank-val-debt", "#bank-val-avail"].forEach((s) => { $(s).textContent = "—"; });
+      $("#bank-tx-history").innerHTML = '<p class="catalog-empty">Войдите для просмотра счетов</p>';
+      return;
+    }
+    $("#bank-val-debit").textContent = money(S.bank.debitBalance);
+    $("#bank-val-limit").textContent = money(S.bank.creditLimit);
+    $("#bank-val-debt").textContent = money(S.bank.creditDebt);
+    $("#bank-val-avail").textContent = money(availableCredit());
+    const list = S.bank.transactions || [];
+    $("#bank-tx-history").innerHTML = list.length === 0
+      ? '<p class="catalog-empty">Операций пока нет</p>'
+      : list.map((t) => `
+        <div class="tx-item">
+          <div>
+            <span class="tx-type">${esc(t.type)}</span>
+            ${t.orderId ? `<span> [Заказ №${t.orderId}]</span>` : ""}
+            <span style="font-size:11px;color:var(--ink-soft);"> · ${new Date(t.createdAt).toLocaleTimeString()}</span>
+            ${t.interest > 0 ? `<span class="danger-text"> (Надбавка 10%: ${money(t.interest)})</span>` : ""}
           </div>
-        </div>
-        <p class="message filter-message" id="filter-message" role="status" aria-live="polite"></p>
-      </section>
+          <div class="tx-amount">${money(t.amount)}</div>
+        </div>`).join("");
+  }
 
-      <div class="counter" id="count">Найдено: 0</div>
-
-      <section class="catalog" id="catalog" aria-label="Каталог товаров"></section>
-
-      <div class="lower">
-        <section class="panel details-panel" aria-labelledby="details-title">
-          <h2 class="panel-title" id="details-title">Информация о товаре</h2>
-          <div class="details-controls">
-            <label class="id-field">
-              <span class="visually-hidden">ID товара</span>
-              <input id="details-id" class="field field-id" type="number" min="1" step="1" placeholder="ID">
-            </label>
-            <button id="show-id" type="button">Подробнее</button>
+  function renderHistory() {
+    const noAuth = $("#hist-no-auth"), box = $("#hist-orders-container");
+    if (!S.isLoggedIn) { noAuth.hidden = false; box.innerHTML = ""; return; }
+    noAuth.hidden = true;
+    const list = S.orders.filter((o) => o.userEmail === S.profile.email).sort((a, b) => b.id - a.id);
+    box.innerHTML = list.length === 0
+      ? '<p class="catalog-empty">У вас пока нет заказов</p>'
+      : list.map((o) => {
+        const paid = isOrderPaid(o.id), stage = stageOf(o.id);
+        return `
+        <article class="order-card">
+          <div class="order-head">
+            <strong class="order-number">Заказ №${o.id}</strong>
+            <span class="order-status" style="border-color:${paid ? "var(--green)" : "var(--burgundy)"};color:${paid ? "var(--green)" : "var(--burgundy)"}">${paid ? "DEMO_PAID" : "DEMO_CREATED"} · ${stage}</span>
           </div>
-          <div class="details details-empty" id="details">Товар не выбран</div>
-          <button id="add-to-cart" class="primary wide" type="button">Добавить в корзину</button>
-          <p class="message" id="details-message" role="status" aria-live="polite"></p>
-          <p class="panel-note">Можно нажать «Подробнее» в строке каталога или ввести ID вручную.</p>
-        </section>
+          <p class="order-meta">${new Date(o.createdAt).toLocaleString()} · Способ: ${esc(o.paymentMethod)}</p>
+          ${o.recipientName ? `<p class="order-meta">Получатель: ${esc(o.recipientName)} · Адрес: ${esc(o.address)}</p>` : ""}
+          <div>${o.items.map((it) => `<div class="order-item"><span>${esc(it.name)} × ${it.quantity}</span><span class="row-price">${money(it.price * it.quantity)}</span></div>`).join("")}</div>
+          <p class="order-total">Итого: ${money(o.total)}</p>
+          ${!paid ? `<button type="button" class="order-pay-btn primary" data-act="pay" data-id="${o.id}">Оплатить через ${esc(o.paymentMethod)}</button>` : ""}
+        </article>`;
+      }).join("");
+  }
 
-        <section class="panel mini-cart-panel" aria-labelledby="mini-cart-title">
-          <h2 class="panel-title" id="mini-cart-title">Корзина</h2>
-          <div class="mini-cart-lines">
-            <p class="mini-cart-line"><span>Позиций</span><strong id="mini-positions">0</strong></p>
-            <p class="mini-cart-line"><span>Единиц</span><strong id="mini-units">0</strong></p>
+  function renderAccount() {
+    $("#account-auth-forms").hidden = S.isLoggedIn;
+    $("#account-dashboard").hidden = !S.isLoggedIn;
+    $("#auth-status").textContent = S.isLoggedIn && S.profile ? S.profile.name : "Гость";
+    if (S.isLoggedIn && S.profile) {
+      $("#acc-disp-name").textContent = S.profile.name;
+      $("#acc-disp-email").textContent = S.profile.email;
+      const cnt = S.orders.filter((o) => o.userEmail === S.profile.email).length;
+      $("#acc-disp-orders").textContent = "Оформлено заказов: " + cnt;
+      $("#acc-btn-admin-toggle").textContent = S.isAdmin ? "Выключить админ-режим" : "Режим администратора";
+    }
+    $("#admin-main-nav").hidden = !S.isAdmin;
+  }
+
+  function renderAdminProducts() {
+    $("#adm-table-products tbody").innerHTML = S.catalog.products.map((p) => `
+      <tr class="${p.isArchived ? "archived-row" : ""}">
+        <td>${p.id}</td><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${money(p.price)}</td>
+        <td>${p.isArchived ? '<strong class="danger-text">В архиве</strong>' : "Активен"}</td>
+        <td>
+          <button type="button" data-act="edit" data-id="${p.id}">Правка</button>
+          ${p.isArchived
+            ? `<button type="button" data-act="restore" data-id="${p.id}">Восстановить</button>`
+            : `<button type="button" data-act="archive" data-id="${p.id}">В архив</button>`}
+          <button type="button" data-act="delete" data-id="${p.id}">Удалить</button>
+        </td>
+      </tr>`).join("");
+    $("#adm-select-pcat").innerHTML = S.catalog.categories.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  }
+
+  function renderAdminCategories() {
+    $("#adm-cats-wrapper").innerHTML = S.catalog.categories.length === 0
+      ? '<p class="catalog-empty">Категорий нет</p>'
+      : S.catalog.categories.map((c) => {
+        const count = S.catalog.products.filter((p) => p.category === c).length;
+        return `
+        <div class="cat-row">
+          <span><strong>${esc(c)}</strong> (товаров: ${count})</span>
+          <div>
+            <button type="button" data-act="rename" data-cat="${esc(c)}">Переименовать</button>
+            <button type="button" data-act="remove" data-cat="${esc(c)}">Удалить</button>
           </div>
-          <p class="mini-cart-total" id="mini-total">0 ₽</p>
-          <button id="mini-cart-button" class="primary wide" type="button">Открыть корзину</button>
-          <p class="panel-note">Корзина и профиль сохраняются между перезагрузками.</p>
-        </section>
-      </div>
-    </section>
+        </div>`;
+      }).join("");
+  }
 
-    <section class="view" id="view-cart" hidden>
-      <section class="panel cart-panel" aria-labelledby="cart-title">
-        <h2 class="panel-title" id="cart-title">Корзина</h2>
-        <div class="cart" id="cart">
-          <p class="cart-empty">Корзина пуста</p>
-        </div>
+  function renderAdminOrders() {
+    $$("#adm-tab-orders .button-group button").forEach((b) => b.classList.toggle("active", b.dataset.filter === S.adminOrderFilter));
+    let list = S.orders;
+    if (S.adminOrderFilter === "paid") list = list.filter((o) => isOrderPaid(o.id));
+    if (S.adminOrderFilter === "unpaid") list = list.filter((o) => !isOrderPaid(o.id));
+    const box = $("#adm-orders-container");
+    if (list.length === 0) { box.innerHTML = '<p class="catalog-empty">Заказов не найдено</p>'; return; }
+    box.innerHTML = `
+      <table class="data-table">
+        <thead><tr><th>№</th><th>Клиент</th><th>Сумма</th><th>Статус оплаты</th><th>Стадия</th><th>Действие</th></tr></thead>
+        <tbody>${list.map((o) => {
+          const paid = isOrderPaid(o.id), stage = stageOf(o.id), next = STAGE_NEXT[stage];
+          return `
+          <tr>
+            <td>Заказ №${o.id}</td><td>${esc(o.userEmail)}</td><td>${money(o.total)}</td>
+            <td><span class="${paid ? "success-text" : "danger-text"}"><strong>${paid ? "DEMO_PAID" : "DEMO_CREATED"}</strong></span></td>
+            <td><strong>${stage}</strong></td>
+            <td>
+              ${next ? `<button type="button" data-act="stage" data-id="${o.id}" data-stage="${next}">${next === "PROCESSING" ? "В обработку" : next === "SHIPPED" ? "Отправить" : "Завершить"}</button>` : "<span>Завершён ✓</span>"}
+            </td>
+          </tr>`;
+        }).join("")}</tbody>
+      </table>`;
+  }
 
-        <div class="cart-tools">
-          <span class="control-label">Операции по ID</span>
-          <div class="cart-tools-row">
-            <label class="id-field">
-              <span class="visually-hidden">ID позиции в корзине</span>
-              <input id="cart-id" class="field field-id" type="number" min="1" step="1" placeholder="ID">
-            </label>
-            <button id="cart-dec" type="button" title="Уменьшить количество">−</button>
-            <button id="cart-inc" type="button" title="Увеличить количество">+</button>
-            <button id="cart-remove" type="button">Удалить</button>
-          </div>
-        </div>
+  function renderAnalytics() {
+    const paid = S.orders.filter((o) => isOrderPaid(o.id));
+    const totalSales = paid.reduce((s, o) => s + o.total, 0);
+    const avgCheck = paid.length > 0 ? (totalSales / paid.length).toFixed(2) : "0.00";
+    const unitsSold = paid.reduce((sum, o) => sum + o.items.reduce((s, it) => s + it.quantity, 0), 0);
+    const active = S.catalog.products.filter((p) => !p.isArchived).length;
+    const arch = S.catalog.products.filter((p) => p.isArchived).length;
+    $("#adm-analytics-grid").innerHTML = `
+      <div class="metric-box"><div class="metric-label">Сумма продаж</div><div class="metric-val">${money(totalSales)}</div></div>
+      <div class="metric-box"><div class="metric-label">Всего заказов</div><div class="metric-val">${S.orders.length}</div></div>
+      <div class="metric-box"><div class="metric-label">Оплачено заказов</div><div class="metric-val">${paid.length}</div></div>
+      <div class="metric-box"><div class="metric-label">Средний чек</div><div class="metric-val">${avgCheck} ₽</div></div>
+      <div class="metric-box"><div class="metric-label">Продано единиц</div><div class="metric-val">${unitsSold} шт.</div></div>
+      <div class="metric-box"><div class="metric-label">Товаров (Актив / Архив)</div><div class="metric-val">${active} / ${arch}</div></div>`;
+    const map = {};
+    paid.forEach((o) => o.items.forEach((it) => {
+      if (!map[it.productId]) map[it.productId] = { id: it.productId, name: it.name, qty: 0 };
+      map[it.productId].qty += it.quantity;
+    }));
+    const top = Object.values(map).sort((a, b) => b.qty - a.qty || a.id - b.id).slice(0, 5);
+    $("#adm-top5-list").innerHTML = top.length === 0
+      ? "<p class='catalog-empty'>Продаж пока нет</p>"
+      : top.map((it) => `<li>ID ${it.id} — <strong>«${esc(it.name)}»</strong>: <strong>${it.qty} шт.</strong></li>`).join("");
+  }
 
-        <p class="message" id="cart-message" role="status" aria-live="polite"></p>
+  function refreshShop() {
+    renderCatalog(); renderCart();
+    if (!$("#view-admin").hidden) { renderAdminProducts(); renderAnalytics(); }
+  }
 
-        <div class="totals">
-          <div class="totals-line">
-            <span id="cart-positions">Позиций: 0</span>
-            <span id="cart-units">Единиц: 0</span>
-          </div>
-          <div class="total-sum" id="cart-total">Итого: 0 ₽</div>
-        </div>
+  /* ---------- 6. Навигация ---------- */
+  function openView(viewId) {
+    if (viewId === "bank" && !S.isLoggedIn) { alert("Сначала выполните учебный вход!"); openView("account"); return; }
+    if (viewId === "admin" && (!S.isLoggedIn || !S.isAdmin)) {
+      alert("Доступ запрещён. Включите режим администратора в кабинете!"); openView("account"); return;
+    }
+    $$(".view").forEach((v) => { v.hidden = true; });
+    const target = $("#view-" + viewId);
+    if (target) target.hidden = false;
+    $$(".nav-button").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
+    if (viewId === "catalog") renderCatalog();
+    if (viewId === "cart") renderCart();
+    if (viewId === "account") renderAccount();
+    if (viewId === "bank") renderBank();
+    if (viewId === "history") renderHistory();
+    if (viewId === "admin") renderAdminProducts();
+    window.scrollTo(0, 0);
+  }
 
-        <div class="cart-buttons">
-          <button id="clear-cart" type="button">Очистить корзину</button>
-          <button id="checkout-button" class="primary" type="button">Оформить заказ</button>
-        </div>
-      </section>
-    </section>
+  function setAdminTab(tabId) {
+    $$(".admin-subnav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+    $$(".admin-section").forEach((s) => { s.hidden = s.id !== tabId; });
+  }
 
-    <section class="view" id="view-account" hidden>
-      <div class="account-grid" id="account-forms">
-        <section class="panel">
-          <h2 class="panel-title">Регистрация</h2>
-          <p class="note" id="profile-exists" hidden>Профиль уже создан. Войдите с сохранённым email — повторная регистрация его не перезапишет.</p>
+  /* ---------- 7. Действия ---------- */
+  function selectProduct(id) {
+    const p = productById(id);
+    if (!p) return;
+    S.selectedProductId = p.id;
+    renderProductCard(p);
+    $("#product-card-msg").textContent = "";
+  }
 
-          <form id="register-form" class="stack" novalidate>
-            <label class="filter-field">
-              <span class="control-label">Имя</span>
-              <input id="register-name" class="field" type="text" autocomplete="name" placeholder="Алексей">
-            </label>
-            <label class="filter-field">
-              <span class="control-label">Email</span>
-              <input id="register-email" class="field" type="email" autocomplete="email" placeholder="alexey.student.demo@gmail.com">
-            </label>
-            <p class="message" id="register-message" role="status" aria-live="polite"></p>
-            <button type="submit" class="primary wide">Зарегистрироваться</button>
-          </form>
-        </section>
+  function cartChange(id, delta) {
+    const line = S.cart.find((x) => x.productId === id);
+    if (!line) return;
+    const q = line.quantity + delta;
+    S.cart = q <= 0 ? S.cart.filter((x) => x.productId !== id)
+                    : S.cart.map((x) => x.productId === id ? { ...x, quantity: q } : x);
+    if (saveCart()) renderCart();
+  }
 
-        <section class="panel">
-          <h2 class="panel-title">Вход</h2>
-          <form id="login-form" class="stack" novalidate>
-            <label class="filter-field">
-              <span class="control-label">Email</span>
-              <input id="login-email" class="field" type="email" autocomplete="email" placeholder="alexey.student.demo@gmail.com">
-            </label>
-            <p class="message" id="login-message" role="status" aria-live="polite"></p>
-            <button type="submit" class="wide">Войти</button>
-          </form>
-          <p class="panel-note">Пароля нет: вход только по учебному email. Это имитация, а не настоящая авторизация.</p>
-        </section>
-      </div>
+  function cartRemove(id) {
+    S.cart = S.cart.filter((x) => x.productId !== id);
+    if (saveCart()) renderCart();
+  }
 
-      <section class="panel account-card" id="account-card" hidden>
-        <div class="client-seal">OS</div>
-        <p class="client-kicker">Личный кабинет</p>
-        <h2 class="client-name" id="account-name"></h2>
-        <p class="client-email" id="account-email"></p>
-        <p class="client-orders" id="account-orders"></p>
-        <div class="client-actions">
-          <button id="account-history" class="primary" type="button">История заказов</button>
-          <button id="logout-button" type="button">Выйти</button>
-        </div>
-      </section>
-    </section>
+  function payOrder(orderId) {
+    if (!S.isLoggedIn || !S.profile) { alert("Сначала выполните учебный вход!"); return; }
+    if (!S.bank) { alert(blocked.bank ? "Банковские данные повреждены: операции заблокированы." : "Счёт не найден. Выполните вход заново."); return; }
+    const order = orderById(orderId);
+    if (!order) { alert("Заказ не найден"); return; }
+    if (isOrderPaid(orderId)) { alert("Заказ уже оплачен!"); return; }
 
-    <section class="view" id="view-history" hidden>
-      <section class="panel">
-        <h2 class="panel-title">История заказов</h2>
-        <p class="message" id="history-flash" hidden></p>
-        <p class="cart-empty" id="history-login" hidden>Войдите в кабинет, чтобы увидеть историю заказов.</p>
-        <div id="history"></div>
-      </section>
-    </section>
+    if (order.paymentMethod === "Debit") {
+      if (S.bank.debitBalance < order.total) { alert("Недостаточно средств на Debit!"); return; }
+      const next = withTransaction({ ...S.bank, debitBalance: S.bank.debitBalance - order.total }, "PAYMENT_DEBIT", order.total, 0, order.id);
+      if (!commitBank(next)) return;
+      alert("Учебная оплата выполнена (Debit)!");
+    } else {
+      const interest = interestOf(order.total);
+      if (order.total + interest > availableCredit()) { alert("Превышен доступный кредитный лимит с учётом 10%!"); return; }
+      const next = withTransaction({ ...S.bank, creditDebt: S.bank.creditDebt + order.total + interest }, "PAYMENT_CREDIT", order.total, interest, order.id);
+      if (!commitBank(next)) return;
+      alert("Учебная оплата выполнена (Credit)!");
+    }
+    renderHistory(); renderBank();
+    if (S.isAdmin) { renderAdminOrders(); renderAnalytics(); }
+  }
 
-    <section class="view" id="view-checkout" hidden>
-      <section class="panel checkout-panel">
-        <h2 class="panel-title">Оформление заказа</h2>
+  function resetProductForm() {
+    $("#adm-form-prod").reset();
+    $("#adm-input-pid").value = "";
+    $("#adm-prod-title").textContent = "Новый товар / Редактирование";
+    $("#adm-prod-err").textContent = "";
+  }
 
-        <div class="checkout-grid">
-          <div class="checkout-summary">
-            <h3>Состав заказа</h3>
-            <div id="checkout-items"></div>
-            <p class="checkout-total">Итого: <strong id="checkout-total-value">0 ₽</strong></p>
-            <p class="panel-note">Итог пересчитывается по ценам каталога при подтверждении. Оплата не выполняется.</p>
-          </div>
+  /* ---------- 8. Обработчики ---------- */
+  function delegate(selector, handler) {
+    const box = $(selector);
+    box.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-act],[data-cat]");
+      if (btn && box.contains(btn)) handler(btn.dataset);
+    });
+  }
 
-          <form id="checkout-form" class="stack" novalidate>
-            <label class="filter-field">
-              <span class="control-label">Имя получателя</span>
-              <input id="checkout-name" class="field" type="text" autocomplete="name" placeholder="Алексей">
-            </label>
-            <label class="filter-field">
-              <span class="control-label">Адрес доставки</span>
-              <input id="checkout-address" class="field" type="text" autocomplete="street-address" placeholder="Учебная, 10">
-            </label>
+  function bindEvents() {
+    $$(".nav-button").forEach((b) => b.addEventListener("click", () => openView(b.dataset.view)));
 
-            <fieldset class="payment">
-              <legend class="control-label">Способ оплаты</legend>
-              <label class="payment-option">
-                <input type="radio" name="payment" value="Debit">
-                <span><strong>Debit</strong> — за собственные средства</span>
-              </label>
-              <label class="payment-option">
-                <input type="radio" name="payment" value="Credit">
-                <span><strong>Credit</strong> — за кредитные средства</span>
-              </label>
-            </fieldset>
+    /* Каталог */
+    $("#cat-button-group").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cat]");
+      if (!b) return;
+      S.category = b.dataset.cat;
+      renderCatalog();
+    });
+    delegate("#catalog-grid", (d) => { if (d.act === "details") selectProduct(Number(d.id)); });
+    $("#sort-asc").addEventListener("click", () => { S.sort = "asc"; renderCatalog(); });
+    $("#sort-desc").addEventListener("click", () => { S.sort = "desc"; renderCatalog(); });
 
-            <p class="message" id="checkout-message" role="status" aria-live="polite"></p>
+    $("#catalog-apply-btn").addEventListener("click", () => {
+      S.search = $("#catalog-search").value.trim();
+      const minRaw = $("#catalog-pmin").value.trim();
+      const maxRaw = $("#catalog-pmax").value.trim();
+      S.minPrice = minRaw ? Number(minRaw) : null;
+      S.maxPrice = maxRaw ? Number(maxRaw) : null;
+      renderCatalog();
+    });
+    $("#catalog-reset-btn").addEventListener("click", () => {
+      $("#catalog-search").value = ""; $("#catalog-pmin").value = ""; $("#catalog-pmax").value = "";
+      $("#catalog-filter-msg").textContent = "";
+      S.search = ""; S.minPrice = null; S.maxPrice = null; S.category = ALL; S.sort = null;
+      renderCatalog();
+    });
 
-            <div class="checkout-actions">
-              <button class="primary" type="submit">Подтвердить заказ</button>
-              <button id="back-to-cart" type="button">Назад в корзину</button>
-            </div>
-          </form>
-        </div>
-      </section>
-    </section>
-  </main>
+    $("#manual-details-btn").addEventListener("click", () => {
+      const id = posInt($("#manual-details-id").value);
+      if (id) selectProduct(id);
+    });
 
-  <footer class="footer">
-    <span>Торговый дом «Online Shopping» · осн. MMXXVI</span>
-  </footer>
+    $("#add-selected-to-cart").addEventListener("click", () => {
+      const msg = $("#product-card-msg");
+      if (!S.selectedProductId) { msg.textContent = "Сначала выберите товар!"; return; }
+      const p = productById(S.selectedProductId);
+      if (!p || p.isArchived) { msg.textContent = "Товар недоступен!"; return; }
+      const line = S.cart.find((x) => x.productId === p.id);
+      S.cart = line ? S.cart.map((x) => x.productId === p.id ? { ...x, quantity: x.quantity + 1 } : x)
+                    : [...S.cart, { productId: p.id, quantity: 1 }];
+      if (!saveCart()) return;
+      renderMiniCart();
+      msg.textContent = `«${p.name}» добавлен в корзину.`;
+    });
 
-  <script src="script.js"></script>
+    $("#go-to-cart-btn").addEventListener("click", () => openView("cart"));
+
+    /* Корзина */
+    delegate("#cart-container", (d) => {
+      const id = Number(d.id);
+      if (d.act === "inc") cartChange(id, 1);
+      if (d.act === "dec") cartChange(id, -1);
+      if (d.act === "del") cartRemove(id);
+    });
+    const byIdInput = (delta) => {
+      const id = posInt($("#cart-item-id").value);
+      if (!id) { alert("Введите ID позиции из корзины"); return; }
+      if (delta === null) cartRemove(id); else cartChange(id, delta);
+    };
+    $("#btn-cart-inc").addEventListener("click", () => byIdInput(1));
+    $("#btn-cart-dec").addEventListener("click", () => byIdInput(-1));
+    $("#btn-cart-del").addEventListener("click", () => byIdInput(null));
+    $("#cart-clear-btn").addEventListener("click", () => { S.cart = []; if (saveCart()) renderCart(); });
+
+    $("#cart-checkout-btn").addEventListener("click", () => {
+      if (!S.isLoggedIn) { alert("Для оформления заказа выполните учебный вход в кабинет!"); openView("account"); return; }
+      const c = cartCalculated();
+      if (c.items.length === 0) { alert("Корзина пуста!"); return; }
+      if (c.hasUnavailable) { alert("В корзине есть архивные товары! Удалите их перед подтверждением."); return; }
+      $("#chk-items-list").innerHTML = c.items.map((it) =>
+        `<div class="checkout-item"><span>${esc(it.name)} × ${it.quantity}</span><span>${money(it.price * it.quantity)}</span></div>`).join("");
+      $("#chk-total-sum").textContent = money(c.total);
+      $("#chk-error-feedback").textContent = "";
+      openView("checkout");
+    });
+
+    /* Checkout */
+    $("#chk-back-btn").addEventListener("click", () => openView("cart"));
+    $("#chk-submit-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#chk-input-name").value.trim();
+      const addr = $("#chk-input-addr").value.trim();
+      const pay = document.querySelector('input[name="chk-pay-opt"]:checked');
+      const err = $("#chk-error-feedback");
+      if (name.length < 2) { err.textContent = "Имя получателя: не менее 2 символов!"; return; }
+      if (addr.length < 5) { err.textContent = "Адрес доставки: не менее 5 символов!"; return; }
+      if (!pay) { err.textContent = "Выберите способ оплаты (Debit или Credit)!"; return; }
+      const c = cartCalculated();
+      if (c.items.length === 0 || c.hasUnavailable) { err.textContent = "Невозможно оформить: в корзине нет доступных позиций."; return; }
+
+      const order = {
+        id: S.orders.length + 1, createdAt: new Date().toISOString(),
+        userEmail: S.profile.email, recipientName: name, address: addr,
+        items: c.items.map((i) => ({ productId: i.productId, name: i.name, price: i.price, quantity: i.quantity })),
+        total: c.total, paymentMethod: pay.value
+      };
+      const nextOrders = [...S.orders, order];
+      if (!saveKey(KEYS.ORDERS, nextOrders)) return;
+      S.orders = nextOrders;
+      S.cart = [];
+      if (!saveCart()) return;
+      renderMiniCart();
+      err.textContent = "";
+      $("#chk-submit-form").reset();
+      alert(`Учебный заказ №${order.id} успешно создан (DEMO_CREATED)!`);
+      openView("history");
+    });
+
+    /* История */
+    delegate("#hist-orders-container", (d) => { if (d.act === "pay") payOrder(Number(d.id)); });
+
+    /* Банк */
+    $("#bank-form-topup").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!S.bank) { alert("Счёт недоступен."); return; }
+      const amt = posInt($("#bank-input-topup").value);
+      if (!amt) { alert("Введите положительное целое число!"); return; }
+      const next = withTransaction({ ...S.bank, debitBalance: S.bank.debitBalance + amt }, "TOP_UP", amt, 0, null);
+      if (!commitBank(next)) return;
+      $("#bank-input-topup").value = "";
+      renderBank();
+    });
+
+    $("#bank-form-c2d").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!S.bank) { alert("Счёт недоступен."); return; }
+      const amt = posInt($("#bank-input-c2d").value);
+      if (!amt) { alert("Введите корректную сумму!"); return; }
+      const interest = interestOf(amt);
+      if (amt + interest > availableCredit()) { alert(`Отказ: вместе с 10% комиссией (${money(interest)}) долг превысит лимит!`); return; }
+      const next = withTransaction({
+        ...S.bank, debitBalance: S.bank.debitBalance + amt, creditDebt: S.bank.creditDebt + amt + interest
+      }, "CREDIT_TO_DEBIT", amt, interest, null);
+      if (!commitBank(next)) return;
+      $("#bank-input-c2d").value = "";
+      renderBank();
+    });
+
+    $("#bank-form-d2c").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!S.bank) { alert("Счёт недоступен."); return; }
+      const amt = posInt($("#bank-input-d2c").value);
+      if (!amt) { alert("Введите корректную сумму!"); return; }
+      if (S.bank.creditDebt === 0) { alert("У вас нет задолженности!"); return; }
+      if (amt > S.bank.debitBalance) { alert("Недостаточно средств на Debit!"); return; }
+      if (amt > S.bank.creditDebt) { alert("Сумма превышает текущий долг!"); return; }
+      const next = withTransaction({
+        ...S.bank, debitBalance: S.bank.debitBalance - amt, creditDebt: S.bank.creditDebt - amt
+      }, "DEBIT_TO_CREDIT", amt, 0, null);
+      if (!commitBank(next)) return;
+      $("#bank-input-d2c").value = "";
+      renderBank();
+    });
+
+    /* Кабинет */
+    $("#reg-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("#reg-name").value.trim();
+      const email = $("#reg-email").value.trim().toLowerCase();
+      const err = $("#reg-error-msg");
+      if (name.length < 2) { err.textContent = "Имя должно содержать не менее 2 символов."; return; }
+      if (!email || !email.includes("@")) { err.textContent = "Введите корректный адрес email."; return; }
+      const profile = { name, email };
+      if (!saveKey(KEYS.PROFILE, profile)) return;
+      S.profile = profile;
+      S.isLoggedIn = true;
+      err.textContent = "";
+      ensureBank();
+      renderAccount();
+    });
+
+    $("#log-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = $("#log-email").value.trim().toLowerCase();
+      if (S.profile && S.profile.email === email) {
+        S.isLoggedIn = true;
+        $("#log-error-msg").textContent = "";
+        ensureBank();
+        renderAccount();
+      } else {
+        $("#log-error-msg").textContent = "Профиль с таким email не найден.";
+      }
+    });
+
+    $("#acc-btn-logout").addEventListener("click", () => {
+      S.isLoggedIn = false; S.isAdmin = false;
+      renderAccount(); openView("account");
+    });
+    $("#acc-btn-admin-toggle").addEventListener("click", () => {
+      S.isAdmin = !S.isAdmin;
+      renderAccount();
+      if (S.isAdmin) { alert("Режим администратора включен!"); openView("admin"); }
+    });
+    $("#acc-btn-bank").addEventListener("click", () => openView("bank"));
+    $("#acc-btn-orders").addEventListener("click", () => openView("history"));
+
+    /* Админка: вкладки и фильтры */
+    const tabs = {
+      "adm-tab-prods": renderAdminProducts, "adm-tab-cats": renderAdminCategories,
+      "adm-tab-orders": renderAdminOrders, "adm-tab-stats": renderAnalytics
+    };
+    $$(".admin-subnav button").forEach((b) => b.addEventListener("click", () => {
+      setAdminTab(b.dataset.tab); tabs[b.dataset.tab]();
+    }));
+    $$("#adm-tab-orders .button-group button").forEach((b) => b.addEventListener("click", () => {
+      S.adminOrderFilter = b.dataset.filter; renderAdminOrders();
+    }));
+
+    /* Админка: товар */
+    $("#adm-form-prod").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!S.isAdmin) { alert("Доступ запрещён."); return; }
+      const idRaw = $("#adm-input-pid").value;
+      const name = $("#adm-input-pname").value.trim();
+      const cat = $("#adm-select-pcat").value;
+      const err = $("#adm-prod-err");
+      if (name.length < 2) { err.textContent = "Название должно быть не менее 2 символов!"; return; }
+      const price = posInt($("#adm-input-pprice").value.trim());
+      if (!price) { err.textContent = "Цена должна быть положительным целым числом!"; return; }
+      if (!cat) { err.textContent = "Сначала создайте хотя бы одну категорию!"; return; }
+
+      let next;
+      if (idRaw) {
+        const id = Number(idRaw);
+        next = { ...S.catalog, products: S.catalog.products.map((p) => p.id === id ? { ...p, name, category: cat, price } : p) };
+      } else {
+        const newId = S.catalog.nextProductId;
+        next = {
+          ...S.catalog,
+          products: [...S.catalog.products, { id: newId, name, category: cat, price, isArchived: false }],
+          nextProductId: newId + 1
+        };
+      }
+      if (!commitCatalog(next)) return;
+      refreshShop();
+      resetProductForm();
+    });
+    $("#adm-prod-reset-btn").addEventListener("click", resetProductForm);
+
+    delegate("#adm-table-products tbody", (d) => {
+      if (!S.isAdmin) return;
+      const id = Number(d.id);
+      const p = productById(id);
+      if (!p) return;
+
+      if (d.act === "edit") {
+        $("#adm-input-pid").value = p.id;
+        $("#adm-input-pname").value = p.name;
+        $("#adm-select-pcat").value = p.category;
+        $("#adm-input-pprice").value = p.price;
+        $("#adm-prod-title").textContent = `Редактирование товара ID ${p.id}`;
+        return;
+      }
+      if (d.act === "archive" || d.act === "restore") {
+        const flag = d.act === "archive";
+        if (commitCatalog({ ...S.catalog, products: S.catalog.products.map((x) => x.id === id ? { ...x, isArchived: flag } : x) })) refreshShop();
+        return;
+      }
+      if (d.act === "delete") {
+        const inOrders = S.orders.some((o) => o.items && o.items.some((it) => it.productId === id));
+        const inCart = S.cart.some((it) => it.productId === id);
+        if (inOrders || inCart) { alert("Отказ: товар задействован в заказах или корзине! Используйте Архив."); return; }
+        if (!confirm(`Удалить товар ID ${id} окончательно?`)) return;
+        if (commitCatalog({ ...S.catalog, products: S.catalog.products.filter((x) => x.id !== id) })) {
+          refreshShop();
+          renderProductCard(productById(S.selectedProductId));
+        }
+      }
+    });
+
+    /* Админка: категории */
+    $("#adm-form-add-cat").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!S.isAdmin) { alert("Доступ запрещён."); return; }
+      const val = $("#adm-input-new-cat").value.trim();
+      if (val.length < 2) { alert("Минимум 2 символа!"); return; }
+      if (S.catalog.categories.some((c) => c.toLowerCase() === val.toLowerCase())) { alert("Дублирование категории отклонено!"); return; }
+      if (!commitCatalog({ ...S.catalog, categories: [...S.catalog.categories, val] })) return;
+      $("#adm-form-add-cat").reset();
+      renderAdminCategories(); renderAdminProducts(); renderCatalog();
+    });
+
+    delegate("#adm-cats-wrapper", (d) => {
+      if (!S.isAdmin) return;
+      const cat = d.cat;
+      if (d.act === "rename") {
+        const val = prompt("Введите новое название категории:", cat);
+        if (!val) return;
+        const newName = val.trim();
+        if (newName.length < 2) { alert("Минимум 2 символа!"); return; }
+        if (S.catalog.categories.some((c) => c.toLowerCase() === newName.toLowerCase() && c.toLowerCase() !== cat.toLowerCase())) {
+          alert("Такая категория уже существует!"); return;
+        }
+        const next = {
+          ...S.catalog,
+          categories: S.catalog.categories.map((c) => c === cat ? newName : c),
+          products: S.catalog.products.map((p) => p.category === cat ? { ...p, category: newName } : p)
+        };
+        if (!commitCatalog(next)) return;
+        if (S.category === cat) S.category = newName;
+        renderAdminCategories(); renderAdminProducts(); renderCatalog();
+        return;
+      }
+      if (d.act === "remove") {
+        if (S.catalog.products.some((p) => p.category === cat)) { alert("Отказ: категория содержит товары (включая архивные)!"); return; }
+        if (!commitCatalog({ ...S.catalog, categories: S.catalog.categories.filter((c) => c !== cat) })) return;
+        if (S.category === cat) S.category = ALL;
+        renderAdminCategories(); renderAdminProducts(); renderCatalog();
+      }
+    });
+
+    /* Админка: стадии */
+    delegate("#adm-orders-container", (d) => {
+      if (!S.isAdmin || d.act !== "stage") return;
+      const orderId = Number(d.id), next = d.stage;
+      const current = stageOf(orderId);
+      if (STAGE_NEXT[current] !== next) { alert("Отказ: недопустимый переход стадии."); return; }
+      if (current === "NEW" && next === "PROCESSING" && !isOrderPaid(orderId)) {
+        alert("Отказ: заказ не оплачен! Переход в обработку запрещён."); return;
+      }
+      const nextMap = { ...S.orderAdmin, [orderId]: next };
+      if (!saveKey(KEYS.ORDER_ADMIN, nextMap)) return;
+      S.orderAdmin = nextMap;
+      renderAdminOrders(); renderHistory();
+    });
+  }
+
+  /* ---------- 9. Старт ---------- */
+  loadAll();
+  bindEvents();
+  renderAccount();
+  renderCatalog();
+  renderCart();
+  renderProductCard(null);
+  openView("catalog");
+
+})();
+</script>
 </body>
 </html>
